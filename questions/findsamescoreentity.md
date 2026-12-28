@@ -3,12 +3,7 @@
 
 Related: [Check if a score is equal to, greater than, or less than another score](/wiki/questions/scorecompare)
 
-## Java 1.13+ and Bedrock
-
-| 📝 Note |
-|---------|
-|In bedrock edition use `c=` instead of `limit=`|
-|The method that involves using predicates can **not** be replicated in bedrock|
+## Java 1.13+
 
 ### Method 1: Compare directly
 
@@ -35,7 +30,7 @@ One command copies the `ID` score from the selected player to [fake player](/wik
 Below is an example of a function and predicate that selects an entity with the same `ID` score as the selected player:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # function example:some_function (run as player)
@@ -86,13 +81,11 @@ In this method, we change the execution _location_ to be the player(s) and the e
 execute at @a as @e if score @s id = @p id run ...
 ```
 
+This method can lead to false positives if two entities are extremely close to each other.
+
 ## Java Pre-1.12
 
-| 📝 Note |
-|---------|
-|This method also works in bedrock before new execute|
-
-In bedrock before new `execute`, this whole endeavor requires a few more commands, as execute doesn't have any subcommands like that and `/scoreboard players test` only allows for hardcoded ranges. Instead the way to go here is to remove the score from all the entities that need to be checked and then checking whether their score is 0.
+Execute doesn't have any subcommands to do that and `/scoreboard players test` only allows for hardcoded ranges. Instead the way to go here is to remove the score from all the entities that need to be checked and then checking whether their score is 0.
 
 Again, we're assuming that the scoreboard objective you want to compare is called `points`, that we want to find any player with the same score, and that the entity to compare to is the only entity tagged with `compare`.
 

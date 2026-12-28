@@ -1,8 +1,6 @@
 # Modify an item inside a player's inventory
 
 
-_Java only, as NBT data is inaccessible in bedrock, this article is irrelevant for BE._
-
 ## 1.20.5 and above
 
 In this version, the functionality of [item_modifier](https://minecraft.wiki/w/Item_modifier) has been expanded with the ability to filter selected items for modification and the ability to change item ID. And the /item command now has the ability to use item_modifier / [predicates](https://minecraft.wiki/w/Predicate) directly in the game without using a datapack. Values have the same structure as matching :json: JSON files, though they are encoded as SNBT.
@@ -18,13 +16,21 @@ Here's a simple example of how to add a [food component](https://minecraft.wiki/
 ```mcfunction
 # 1.20.5-1.21.2
 execute as @a if items entity @s weapon *[!minecraft:food] run item modify entity @s weapon {function:"minecraft:set_components", components: {"minecraft:food": {nutrition:1, saturation:2, can_always_eat:true, eat_seconds:3.2}}}
-# 1.21.2+
+
+# 1.21.2-26.2
 execute as @a if items entity @s weapon *[!minecraft:food] run item modify entity @s weapon {function:"minecraft:set_components",components:{"minecraft:food":{nutrition:1,saturation:2,can_always_eat:1b},"minecraft:consumable":{consume_seconds:1.6}}}
+
+# 26.3+
+execute as @a if items entity @s weapon *[!minecraft:food] run item modify entity @s weapon {type:"minecraft:set_components",components:{"minecraft:food":{nutrition:1,saturation:2,can_always_eat:1b},"minecraft:consumable":{consume_seconds:1.6}}}
 ```
 
 You can also change the item ID without changing any components:
 
 ```mcfunction
+# 26.3+
+execute as @a run item modify entity @s weapon {type:"minecraft:filtered",item_filter:{items:"minecraft:iron_sword"},on_pass:{type:"minecraft:set_item",item:"minecraft:golden_sword"}}
+
+# 1.20.5-26.3
 execute as @a run item modify entity @s weapon {function:"minecraft:filtered", item_filter: {items:"minecraft:iron_sword"}, modifier: {function:"minecraft:set_item", item:"minecraft:golden_sword"}}
 ```
 
@@ -110,7 +116,7 @@ setblock <pos> minecraft:yellow_shulker_box
 Editing an item
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # First, we copy the item to a storage.

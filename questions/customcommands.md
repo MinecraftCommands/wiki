@@ -1,8 +1,7 @@
 # How to make custom commands
 
 
-## Java
-### Trigger
+## Trigger
 
 In the Java edition of the game, you can create scoreboard objectives with the `trigger` criteria, this scoreboard objective can be changed by non-operator players (only for themselves).
 
@@ -10,7 +9,7 @@ In the Java edition of the game, you can create scoreboard objectives with the `
 scoreboard objectives add example_trigger trigger
 ```
 
-This command changes a score, so we can run a command as any player with a score of 1 or above. After that, we reset the score so it does not trigger each tick. Last, we need to enable the objective, if the score is not enabled, players can not run the command. Keep in mind that `enable`sets the score to 0 (even if it was reset) and `reset` disables the score (that's why enable goes last). Alternatively, you can use `set ... 0`.
+This command changes a score, so we can run a command as any player with a score of 1 or above. After that, we reset the score so it does not trigger each tick. Last, we need to enable the objective, if the score is not enabled, players can not run the command. Keep in mind that `enable` sets the score to 0 (even if it was reset) and `reset` disables the score (that's why enable goes last). Alternatively, you can use `set ... 0`.
 
 ```mcfunction
 # Command blocks
@@ -43,6 +42,3 @@ $summon $(entity)
 # Command to run
 /function example:summon {"entity":"zombie"}
 ```
-
-## Bedrock
-For bedrock, check this detailed article for behavior packs https://wiki.bedrock.dev/scripting/custom-commands.

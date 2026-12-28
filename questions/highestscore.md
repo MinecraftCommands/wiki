@@ -28,10 +28,10 @@ execute as @a if score @s score = #max score run I have the highest score!
 
 ## Lowest score
 
-This can be used to detect the player with the lowest score, just instead of `>` use `<` and instead of `-2147483648` use positive `2147483648`, E.G:
+This can be used to detect the player with the lowest score, just instead of `>` use `<` and instead of `-2147483648` use positive `2147483647`:
 
 ```mcfunction
-scoreboard players set #min score 2147483648
+scoreboard players set #min score 2147483647
 execute as @a run scoreboard players operation #min score < @s score
 execute as @a if score @s score = #min score run I have the lowest score!
 ```

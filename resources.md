@@ -10,10 +10,9 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 ### Utilities
 
 - [MCStacker](https://mcstacker.net): All commands generators
-- [MinecraftJSON](https://minecraftjson.com): All things text
-- [Minecraft Tools](https://minecraft.tools): Mainly for books and titles
-- [Colorize Fun](https://colorize.fun/en/minecraft): For text gradients
-- [Gamergeeks](https://www.gamergeeks.net): Almost all commands generators, it's better if MCStacker looks confusing for you
+- [Minecraft Text Editor](https://text.datapackhub.net/): Modern visual text component editor and generator (with gradients)
+- [MinecraftJSON](https://minecraftjson.com): Step-by-step text component generator
+- [Gamergeeks](https://www.gamergeeks.net): Almost all commands generators, use it if MCStacker looks confusing for you
 
 ### References
 
@@ -26,7 +25,7 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 ### Utilities
 
 - [irath96](http://irath96.github.io/webNBT/): web nbt editor, no need to download any program
-- [NBT Workbench](https://rttv.ca/main): web nbt editor, no need to download any program
+- [NBT Workbench](https://rttv.ca/main/nbtworkbench): web nbt editor, no need to download any program
 - [NBT Viewer for VSCode](https://marketplace.visualstudio.com/items?itemName=Misodee.vscode-nbt): VSCode extension to view NBT files
 
 ### References
@@ -41,8 +40,8 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 ### Utilities
 
 - [Datapack essentials (VSCode plugins)](https://marketplace.visualstudio.com/items?itemName=amandin.dpc-pack): syntax highlighter, autocomplete, optimization helper, between others.
-- [Misode’s Generator](https://misode.github.io): loot table, predicate, item modifier, advancement, recipe, dimension, structure and tag generator, between others.
-- [Datapack Assembler](https://far.ddns.me): generate data packs from text.
+- [Misode's Generators](https://misode.github.io): loot table, predicate, item modifier, advancement, recipe, dimension, structure and tag generator, among others.
+- [Datapack Assembler](https://far.ddns.me): datapack editor online and datapack upgrader.
 
 ### References
 
@@ -55,31 +54,34 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 
 ### Compilers
 
-A datapack compiler is a program which allows you to translate code from common programing languages (like python or typescript) and convert it to `mcfunction` files. You can find a complete list here: [https://gist.github.com/Ellivers/db296c438f9f87bbf9c79d24f940fe03](https://gist.github.com/Ellivers/db296c438f9f87bbf9c79d24f940fe03)
+A datapack compiler is a program which allows you to translate code from common programing languages (like python or typescript) and convert it to `mcfunction` files. You can find a complete list here: [Minecraft function precompilers](https://gist.github.com/Ellivers/db296c438f9f87bbf9c79d24f940fe03). Most notable are:
+- [Beet](https://github.com/mcbeet/beet)
+- [Kore](https://github.com/Ayfri/Kore)
+- [Sandstone](https://github.com/sandstone-mc/sandstone)
+- [StewBeet](https://github.com/Stoupy51/StewBeet)
+- [MinecraftDatapackLanguage](https://github.com/aaron777collins/MinecraftDatapackLanguage)
 
 ## Misc
 
 - [Order of trigger activations in a tick](https://gist.github.com/misode/77ee37217a69a3c74032679d8084d6c6#file-tick_order-md)
-- [Minecraft Pixel Art](https://minecraft-pixel-art.com/editor/blueprint): Image-to-block build blueprints with material lists, layers, and Java command, NBT and PNG exports.
 
 ## Resource Packs
 
 ### Utilities
 
 - [BlockBench](https://www.blockbench.net): model editor.
-- [Misode’s Generators](https://misode.github.io): blockstate, model, font and atlas.
+- [Misode's Generators](https://misode.github.io): blockstate, model, font and atlas.
 
 ### References
 
 - [Model format](http://minecraft.wiki/Model), The Minecraft Wiki
 - [Sounds list](https://minecraft.wiki/Sounds.json/Java_Edition_values), The Minecraft Wiki
-- [Font json format](https://discordapp.com/channels/154777837382008833/154777837382008833/468913675017912320) (AmberW)
-- [Shader `post` json format](https://discordapp.com/channels/154777837382008833/154777837382008833/490651571261014036) (Mrpingouin)
-- [Shader `program` special variables](https://discordapp.com/channels/154777837382008833/306175724942000128/491380153960628231) (Mrpingouin)
+- [Shader definition](https://minecraft.wiki/w/Shader), The Minecraft Wiki
+- [Font definition](https://minecraft.wiki/w/Font_definition)
 - [Shader guide](https://docs.google.com/document/d/15TOAOVLgSNEoHGzpNlkez5cryH3hFF3awXL5Py81EMk/edit?usp=sharing) (SirBenet)
 - [Vanilla Resource Pack Assets](https://mcasset.cloud/)
 
-### YouTube Channels
+## YouTube Channels
 
 * [CloudWolf](https://youtube.com/@cl0udwolf)
 * [Conure](https://youtube.com/@conure512)
@@ -88,7 +90,13 @@ A datapack compiler is a program which allows you to translate code from common 
 
 ## Ask for help
 
-- [/r/MinecraftCommands](https://www.reddit.com/r/MinecraftCommands/)
-- [Discord server](https://discord.com/invite/9wNcfsH)
+- [/r/MinecraftCommands Subreddit](https://www.reddit.com/r/MinecraftCommands/)
+- [Minecraft Commands Discord Server](https://discord.com/invite/9wNcfsH)
+
+## More resources
+
+You can find endless resources on the [resources channel](https://discord.com/channels/154777837382008833/157097006500806656) in the [Discord Server](https://discord.com/invite/9wNcfsH)
 
 For older versions of minecraft (1.14 and before) check the [pre-1.15 resources page](/wiki/oldresources)
+
+For the bedrock page check [Bedrock Codebase Resources](/wiki/bcresources)

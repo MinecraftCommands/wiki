@@ -1,11 +1,9 @@
 # Make compass point towards player/location
 
 
-## Java and Bedrock
+## Worldspawn
 
 Since the compass will always point to the world spawnpoint, your only option is to move the worldspawn to the player you want to point the compass towards. **This means it can only point to one player at a time and the pointing is global, meaning everyone sees the same compass pointing.**
-
-**Java & Bedrock syntax:**
 
 ```mcfunction
 execute at @p[<your target player>] run setworldspawn ~ ~ ~
@@ -14,9 +12,9 @@ execute at @p[<your target player>] run setworldspawn ~ ~ ~
 | 📝 Note |
 |---------|
 |If a player dies, they will respawn at the world spawn (unless they have an individual spawn set), which this method is moving around|
-|To avoid this issue, you need to detect when the players respawn to then teleport them to the intended respawn point. In Java edition you can use the scoreboard criteria `custom:time_since_last_death` but in bedrock you will need [a more complex way](https://wiki.bedrock.dev/commands/on-player-death)|
+|To avoid this issue, you need to detect when the players respawn to then teleport them to the intended respawn point. You can use the scoreboard criteria `custom:time_since_last_death`|
 
-## 1.17+ (Java only)
+## 1.17+
 
 In 1.17 we got [item modifiers](https://minecraft.wiki/wiki/Item_modifier), which allow us to modify an item live while it's in the player's inventory, no need to drop it on the floor anymore (if you know which slot it is in).
 
@@ -28,7 +26,7 @@ We store the data of the player in a separate storage first instead of storing o
 Lastly, we run a macro function that is an item modifier that will modify the weapon hand we stored in a macro and will insert the correct values for `x`, `z` and dimension.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See datapack (1.20.5+)</summary>
+  <summary>See datapack (1.20.5+)</summary>
 
 ```json
 # advancement example:compasstoplayer/location
@@ -72,27 +70,29 @@ execute if items entity @s weapon.offhand *[custom_data~{compasstoplayer:true}] 
 function example:compasstoplayer/lodestone_update with storage example:macro lodestone
 
 # function example:compasstoplayer/lodestone_update
-$item modify entity @s weapon.$(weapon) {function:"minecraft:set_components",components:{"minecraft:lodestone_tracker":{target:{dimension:"$(dimension)",pos:[$(x),0,$(z)]},tracked:0b}}}
+$item modify entity @s weapon.$(weapon) {type:"minecraft:set_components",components:{"minecraft:lodestone_tracker":{target:{dimension:"$(dimension)",pos:[$(x),0,$(z)]},tracked:0b}}}
 ```
+Before 26.3, `type` in item modifiers must be changed to `function`.
+
 </details>
 
 _Related: [Modify an item inside the player's inventory](/wiki/questions/modifyinventory)_
 
-## 1.16+ (Java only)
+## 1.16+
 
 With 1.16 a new functionality has been introduced into the game: a Lodestone Compass. It allows you to point an individual compass to a specific location without the need to change the worldspawn.
 
 The give command for such a compass which doesn't need a lodestone to work looks like this:
 
 ```mcfunction
-/give @s compass{LodestoneTracked:0b,LodestonePos:{X:-460,Y:64,Z:-701},LodestoneDimension:"minecraft:overworld"}
+give @s compass{LodestoneTracked:0b,LodestonePos:{X:-460,Y:64,Z:-701},LodestoneDimension:"minecraft:overworld"}
 ```
 
 Now, using data merge, we can modify those numbers dynamically. For example, let's say you want to drop the compass to make it point to the second-nearest player, assuming the nearest player is you. The commands for something like that could look like this (using the [custom item tag](/wiki/questions/customitemtag) `playertracker:1b` to identify such a compass):
 
 ```mcfunction
 # Command block / tick function
-execute as @e[type=item,nbt={Item:{tag:{playertracker:1b}}}] at @s run function namespace:update_compass
+execute as @e[nbt={Item:{tag:{playertracker:1b}}},type=item] at @s run function namespace:update_compass
 
 # function update_compass
 tag @p add closest

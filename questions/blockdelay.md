@@ -1,15 +1,9 @@
 # Add a delay to a command block
 
 
-## Bedrock
-
-In the Bedrock edition of the game, you can just give a commandblock a delay directly through its interface, no need for any workarounds, unless you want to make a timer for every player, see the method using a [scoreboard](#scoreboard)
-
-## Java 
-
 Using repeaters with command blocks (or a hopper clock) is considered bad practice, it causes more lag, and is often impractical for long delays. Alternatives include area effect cloud timers, scoreboard timers and the `schedule` command (requires functions). They all have their respective use cases, but the most commonly used one are the scoreboard timer for delaying a specific command or the `schedule` one for global commands (as they don't keep context).
 
-### Area Effect Clouds
+## Area Effect Clouds
 
 Area effect clouds (AECs) have a `Duration` tag and an `Age` tag. Their `Age` will increase at a rate of 1 per tick. When its `Age` gets to its `Duration`, the AEC will disappear.
 
@@ -37,9 +31,9 @@ summon area_effect_cloud ~ ~ ~ {Tags:["delay"],Age:-100,Particle:{type:"block",b
 The following 3 commands, in this order on a repeating-chain clock, will tag any AEC that's reached `Age:-1` with `delayActivating`, then make them activate (by turning on/off) an impulse command block at their position:
 
 ```mcfunction
-tag @e[type=area_effect_cloud,tag=delay,nbt={Age:-1}] add delayActivating
-execute at @e[type=area_effect_cloud,tag=delayActivating] run data merge block ~ ~ ~ {auto:true}
-execute at @e[type=area_effect_cloud,tag=delayActivating] run data merge block ~ ~ ~ {auto:false}
+tag @e[tag=delay,nbt={Age:-1},type=area_effect_cloud] add delayActivating
+execute at @e[tag=delay,nbt={Age:-1},type=area_effect_cloud] run data merge block ~ ~ ~ {auto:true}
+execute at @e[tag=delay,nbt={Age:-1},type=area_effect_cloud] run data merge block ~ ~ ~ {auto:false}
 ```
 
 That means that if you have those 3 commands repeating somewhere in your world, the command `/summon area_effect_cloud X Y Z {Tags:[delay],Age:-##,Particle:{type:"block",block_state:"minecraft:air"}}` can be used to activate the command block at (X, Y, Z) in ## ticks. An example, that'll activate the block at (10, 64, 30) in 70 ticks:
@@ -61,14 +55,15 @@ give @s bat_spawn_egg[entity_data={id:"minecraft:area_effect_cloud",Tags:["delay
 | 📝 Note |
 |---------|
 |You can use any `spawn_egg`, but not just `bat_spawn_egg`|
+
 ```mcfunction
 # Command block / tick function
-execute at @e[type=area_effect_cloud,tag=delay,nbt={Age:99}] run summon zombie
+execute at @e[tag=delay,nbt={Age:99},type=area_effect_cloud] run summon zombie
 ```
 
 This is a simple way to execute any command at a specified position once with a specified delay.
 
-### Marker
+## Marker
 
 If you need to execute a command not only once, but every 5 seconds, for example, at specific location, then you can use the [marker entity](https://minecraft.wiki/w/Marker) (1.17+) for this. If you are on an earlier version use an :aoe: [`area_effect_cloud`](https://minecraft.wiki/w/Lingering_Potion#Area_effect_cloud) that will not despawn or an invisible :armor_stand: [`armor_stand`](https://minecraft.wiki/w/Armor_Stand).
 
@@ -87,12 +82,13 @@ give @s bat_spawn_egg[entity_data={id:"minecraft:marker",Tags:["delay"]}]
 In addition to the marker, you need to use a scoreboard timer, which each tick will add 1 to the score marker.
 ```mcfunction
 # Command blocks / tick function
-scoreboard players add @e[type=marker,tag=delay] timer 1
-execute as @e[type=marker,tag=delay,scores={delay=100..}] at @s store success score @s delay run summon zombie
+scoreboard players add @e[tag=delay,type=marker] timer 1
+execute as @e[tag=delay,scores={delay=100..},type=marker] at @s store success score @s delay run summon zombie
 ```
 
-### Scoreboard
-#### Java 1.13+ and Bedrock
+## Scoreboard
+
+### Java 1.13+
 For a scoreboard timer you can have a repeating commandblock somewhere that's counting up/down in a particular scoreboard objective and then use `execute if score` in the commandblock that should have the delay. You can either use individual player scores (recommended for player dependent events/delays) or "[fake player](/wiki/questions/fakeplayer)" scores (set "fake" values for player names, recommended for player independent delays).
 
 ```mcfunction
@@ -132,7 +128,7 @@ scoreboard players set #delay timer 300
 execute as @a if score @s timer >= #delay timer store success score @s timer run say Custom delay command.
 ```
 
-#### Java pre-1.13
+### Java pre-1.13
 Before 1.13 we didn't have `execute if score` so we will need to use `scoreboard players test` for that.
 
 ```mcfunction
@@ -145,9 +141,11 @@ scoreboard players set FakePlayerA TimerScore 0
 <any command>
 ```
 
-[Here's an example setup image](http://i.imgur.com/fGyA294.png)
+<p style="text-align: center;">
+<img src="http://i.imgur.com/fGyA294.png" alt="Here's an example setup image" width="300px">
+</p>
 
-### Schedule
+## Schedule
 
 Using functions the [schedule command](https://minecraft.wiki/Commands/schedule) can be used to make a function run in ## amount of ticks.
 
@@ -173,7 +171,7 @@ say This will run every 10 second.
 This has several limitations:
 
 1. Even when using `/execute as`, the scheduled function will always run as the Server, but not as the selected entity. See [command context](/wiki/questions/commandcontext)
-2. Scheduling the same function before it is successfully ran will by default overwrite the previous schedule: if you schedule a function to happen in 5 seconds, then schedule the same function again before the 5 seconds are up, the new schedule will be the one that happens. **Since 1.15 you can now add the `append` argument as the last argument in the command, which circumvents this problem**.  
+2. Scheduling the same function before it is successfully ran will by default overwrite the previous schedule: if you schedule a function to happen in 5 seconds, then schedule the same function again before the 5 seconds are up, the new schedule will be the one that happens. Since 1.15 you can now add the `append` argument as the last argument in the command, which circumvents this problem.  
 3. It requires functions and thus datapacks to work.
 4. It will be executed at position Y = -64 under the world spawn.
 
@@ -204,7 +202,7 @@ execute as @e if score @s timer = #this timer run say Example Command.
 |---------|
 |If you frequently run the schedule function to delay, then use `append` mode to run the schedule function so that each run does not overwrite the previous one|
 
-### Success Count
+## Success Count
 An easy trick with command blocks to make a clock run at half its speed is the following command:
 
 ```mcfunction
@@ -221,10 +219,10 @@ Set up [like this](http://i.imgur.com/OULTCZx.png) (unless running only one comm
 These cause no block updates and require no entities or scoreboard objectives, but are limited to halving the speed of the first block.
 
 
-### Command block minecart
+## Command block minecart
 The entity [`command_block_minecart`](https://minecraft.wiki/w/Minecart_with_Command_Block) executes the written command every 4 ticks. Keep in mind that people can break the minecart (but it will **not** drop the command block).
 
-### `time_check` predicate
+## `time_check` predicate
 If the gamerule `advance_time`/`doDayLightCycle` is set to `true` you can check for a value in a specific period. In the below example, the predicate suceeds every 5 seconds.
 
 ```json
@@ -246,7 +244,7 @@ If the gamerule `advance_time`/`doDayLightCycle` is set to `true` you can check 
 }
 ```
 
-### Falling blocks or entities
+## Falling blocks or entities
 Other methods such as a falling block clock exist and can be convenient, but cause block updates, lighting updates, and requires an entity.
 
 In this example we use an armor stand with the tag `loop`, we will place a pressure plate with an impulse command block below with the following command:

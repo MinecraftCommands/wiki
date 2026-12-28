@@ -1,8 +1,6 @@
 # Shoot a Projectile/Entity in the direction a player is facing
 
 
-*Java only. This doesn't work in bedrock, and there are currently no known workarounds.*
-
 ***Advanced**. It is highly recommended that you use functions for this and already know how `execute at` and `execute as` works!*
 
 Shooting a projectile/entity in the direction a player is facing is not trivial, and in the older versions of the game, the process was to basically hardcode a bunch of possible motions for various facing values of the player. That technique however is completely obsolete as of 1.13.  
@@ -28,7 +26,7 @@ So, we can get the players' location using its `Pos` NBT values, and we can summ
 Or rather, make use of the fact that we can use the world's zero position and pretend the player is there. And because X - 0 = X, we don't need to do the math ourselves but can directly store the result into the entity. Here is how it works (running `as` and `at` the player):
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # summon temporary entity "in front of the player", if the player was standing at 0 0 0
@@ -40,7 +38,7 @@ execute positioned 0.0 0 0.0 run summon marker ^ ^ ^1 {Tags:["direction"]}
 summon sheep ~ ~ ~ {Tags:["projectile"]}
 
 # copy the markers position tag to the sheeps motion tag
-data modify entity @e[type=sheep,tag=projectile,limit=1] Motion set from entity @e[type=marker,tag=direction,limit=1] Pos
+data modify entity @e[tag=projectile,limit=1,type=sheep] Motion set from entity @e[tag=direction,limit=1,type=marker] Pos
 
 # clean up
 tag @e[tag=projectile] remove projectile
@@ -52,7 +50,7 @@ kill @e[tag=direction]
 **This method requires the worlds `0 0 0` point to be loaded to work. If that is not the case or cannot be guaranteed, use the following modification instead (still `as` and `at` the player).** It ensures that the marker entity doesn't get lost along the way by being teleported to unloaded chunks. Luckily, the `@s` selector is able to still select the entity even if it was unloaded, which means we can do it as follows.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # summon the temporary entity at the players position
@@ -71,6 +69,7 @@ data modify entity @e[tag=projectile,limit=1] Motion set from storage example:st
 
 # clean up the tag
 tag @e[tag=projectile] remove projectile
+
 
 # function example:get_motion
 
@@ -110,8 +109,8 @@ You can go ahead and do this using almost just one command block. You can perfor
 
 ```mcfunction
 # Command blocks
-tag @e[type=fireball,tag=!exist] add exist
-execute as <player> at @s anchored eyes positioned ^ ^ ^3 summon fireball store success entity @s ExplosionPower byte 4 store success entity @s power[1] double -0.08 positioned 0.0 0.0 0.0 positioned ^ ^ ^1 summon area_effect_cloud store sucess entity @s Duration int 0 run data modify entity @e[type=fireball,tag=!exist,limit=1] Motion set from entity @s Pos
+tag @e[tag=!exist,type=fireball] add exist
+execute as <player> at @s anchored eyes positioned ^ ^ ^3 summon fireball store success entity @s ExplosionPower byte 4 store success entity @s power[1] double -0.08 positioned 0.0 0.0 0.0 positioned ^ ^ ^1 summon area_effect_cloud store sucess entity @s Duration int 0 run data modify entity @e[tag=!exist,limit=1,type=fireball] Motion set from entity @s Pos
 ```
 
 However, you may notice that this projectile lags in flight. Read about how to fix this in the [\[Visual bug fix\]](#visual-bug-fix) section.
@@ -125,7 +124,7 @@ However, you may notice that this projectile lags in flight. Read about how to f
 This example will assume you have a dummy scoreboard objective set up that is named `pos` and that you're running these commands `as` and `at` the player (in a function). Whenever you see `#<something>` this is a [fake player](/wiki/questions/fakeplayer) that we use for convenient value storage. Because scoreboards, can only hold :int: integer values (whole numbers), we scale up the values by 1000 when storing them and down by 0.001 when putting them back into the Motion tag so we don't lose too much accuracy. We need to use scoreboards however, because we need to do some subtractions which is only conveniently possible with scoreboard operations. (This means that the system will stop working once you go above a position of 2'000'000 on either axis, if that is a concern, change it to 100/0.01, that way you can reach 2/3 to the worldborder without issues.)
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # summon the temporary entity
@@ -135,9 +134,9 @@ summon marker ^ ^ ^1 {Tags:["direction"]}
 execute store result score #playerX pos run data get entity @s Pos[0] 1000
 execute store result score #playerY pos run data get entity @s Pos[1] 1000
 execute store result score #playerZ pos run data get entity @s Pos[2] 1000
-execute store result score #targetX pos as @e[type=marker,tag=direction,limit=1] run data get entity @s Pos[0] 1000
-execute store result score #targetY pos as @e[type=marker,tag=direction,limit=1] run data get entity @s Pos[1] 1000
-execute store result score #targetZ pos as @e[type=marker,tag=direction,limit=1] run data get entity @s Pos[2] 1000
+execute store result score #targetX pos as @e[tag=direction,limit=1,type=marker] run data get entity @s Pos[0] 1000
+execute store result score #targetY pos as @e[tag=direction,limit=1,type=marker] run data get entity @s Pos[1] 1000
+execute store result score #targetZ pos as @e[tag=direction,limit=1,type=marker] run data get entity @s Pos[2] 1000
 
 # do the math
 scoreboard players operation #targetX pos -= #playerX pos
@@ -148,9 +147,9 @@ scoreboard players operation #targetZ pos -= #playerZ pos
 summon sheep ~ ~ ~ {Tags:["projectile"]}
 
 # apply motion to projectile
-execute store result entity @e[type=sheep,tag=projectile,limit=1] Motion[0] double 0.001 run scoreboard players get #targetX pos
-execute store result entity @e[type=sheep,tag=projectile,limit=1] Motion[1] double 0.001 run scoreboard players get #targetY pos
-execute store result entity @e[type=sheep,tag=projectile,limit=1] Motion[2] double 0.001 run scoreboard players get #targetZ pos
+execute store result entity @e[tag=projectile,limit=1,type=sheep] Motion[0] double 0.001 run scoreboard players get #targetX pos
+execute store result entity @e[tag=projectile,limit=1,type=sheep] Motion[1] double 0.001 run scoreboard players get #targetY pos
+execute store result entity @e[tag=projectile,limit=1,type=sheep] Motion[2] double 0.001 run scoreboard players get #targetZ pos
 
 # clean up, ready for the next player
 tag @e[tag=projectile] remove projectile
@@ -192,7 +191,7 @@ scoreboard players reset @a click
 When using a datapack, you can use the schedule function to do this fix.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # function example:tick

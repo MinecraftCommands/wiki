@@ -5,23 +5,7 @@
 |---------|
 |**None of these numbers are truly random**. They are all only "pseudo" random (which means they only feel like they are random to a human, but are using some form of deterministic algorithm behind the scenes) because that's how computers work. They will be referred to "random" generator for simplicity. This likely won't affect your contraption, but it's important to point out|
 
-## Bedrock
-
-In Bedrock, you can use `scoreboard players random` to get a random number into your scoreboard, the command is the following one:
-
-```mcfunction
-scoreboard players random <player: target> <objective: string> <min: int> <max: int>
-```
-
-So, for example, from 1 to 10 in a score called `some_score`
-
-```mcfunction
-scoreboard players random @p some_score 1 10
-```
-
-## Java
-
-### /random command
+## /random command
 This method is, currently, the best, there is no reason to use the others unless you want to have something happen with a random chance, then use a predicate.
 
 Effective Range [-2'147'483'648 to 2'147'483'647]
@@ -56,7 +40,7 @@ execute if score #command random matches 4 run <command 4>
 execute if score #command random matches 5 run <command 5>
 ```
 
-Or we can use [ranges](wiki/questions/ranges) to detect more of one number.
+Or we can use [ranges](/wiki/questions/ranges) to detect more of one number.
 
 ```mcfunction
 execute if score #command random matches 1..3 run say 1, 2 or 3
@@ -64,7 +48,7 @@ execute if score #command random matches 4..5 run say 4 or 5
 ```
 
 
-### Have something happen with a random chance
+## Have something happen with a random chance
 
 For this special case, you don't need any of the random number methods, thanks to 1.15's predicates. A simple predicate can be used to run something with an e.g. 1/10 chance like this:
 
@@ -77,6 +61,8 @@ For this special case, you don't need any of the random number methods, thanks t
 For versions before 26.3 the `type` field is renamed to `condition`.
 
 ---
+
+## Older methods (before 1.20.2)
 
 | 📝 Note |
 |---------|
@@ -104,9 +90,9 @@ Using the UUID method, it could look like this:
 
 ```mcfunction
 summon area_effect_cloud ~ ~ ~ {Tags:["random_uuid"]}
-execute store result score @s random run data get entity @e[type=area_effect_cloud,tag=random_uuid,limit=1] UUID[0] 1
+execute store result score @s random run data get entity @e[tag=random_uuid,limit=1,type=area_effect_cloud] UUID[0] 1
 scoreboard players operation @s random %= @s range
-kill @e[type=area_effect_cloud,tag=random_uuid]
+kill @e[tag=random_uuid,type=area_effect_cloud]
 ```
 
 _The second-best option listed here. More taxing on the server due to its creation and removal of entities as well as NBT access, so better limit its use as much as possible. Use only if Method 1 doesn't work for you or if you need a specific player to always get the same random number (their UUID doesn't change)._
@@ -114,7 +100,7 @@ _The second-best option listed here. More taxing on the server due to its creati
 ***<1.16*** In versions before 1.16, UUIDs were split into two separate NBT tags called `UUIDLeast` and `UUIDMost`. To make the example above compatible, you'll need to replace the second command with this:
 
 ```mcfunction
-execute store result score @s random run data get entity @e[type=area_effect_cloud,tag=random_uuid,limit=1] UUIDMost 0.00000000023283064365386962890625
+execute store result score @s random run data get entity @e[tag=random_uuid,limit=1,type=area_effect_cloud] UUIDMost 0.00000000023283064365386962890625
 ```
 
 The NBT tags `UUIDLeast` and `UUIDMost` are both the size of a :long: `long` (64 bits), while `data get` can only return an :int: `int` (32 bits). To shrink the :long: `long` sized value into the size of an :int: `int`, we use the scale value `0.00000000023283064365386962890625` which we get from the value of `1 / (2^32)`. This effectively gives us the upper half of the :long: `long`.
@@ -128,7 +114,7 @@ This method takes advantage of the fact that using `execute store` with the `loo
 Example loot table:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 {

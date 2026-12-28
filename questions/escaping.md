@@ -37,7 +37,7 @@ Since this entire tellraw string is itself nested within another string, the esc
 Escaping is also required in JSON files, such as for resource packs, advancements, or custom loot tables:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 {

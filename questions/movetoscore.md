@@ -1,15 +1,11 @@
-## Summon an entity at the position set in a score
+# Summon/Teleport an entity/player at/to a position defined in a score?
 
-
-| 📝 Note |
-|---------|
-|This article is about Java Edition, except for binary teleport, found at the end of the article, that will work in bedrock too|
 
 | ⚠️ Important |
 |--------------|
 |If the coordinate is inside a block and below it there isn't a solid block, the entity will clip through and fall, this is common if you are storing the scoreboard value by storing the `Pos` value, when the player is not in a full block (for example a slab)|
 
-If you want to store the position of the player, see this [transfer nbt to score](wiki/questions/nbttransfer), but in short, you use `execute store` to retrieve data and store it in a score
+If you want to store the position of the player, see this [transfer nbt to score](/wiki/questions/nbttransfer), but in short, you use `execute store` to retrieve data and store it in a score
 
 ```mcfunction
 execute as <player> store result score @s posX run data get entity @s Pos[0]
@@ -17,12 +13,14 @@ execute as <player> store result score @s posY run data get entity @s Pos[1]
 execute as <player> store result score @s posZ run data get entity @s Pos[2]
 ```
 
+## Summon an entity at the position set in a score
+
 Since version 1.20.2 you can summon the entity directly at the position of the score using a [macro](https://minecraft.wiki/w/Function_(Java_Edition)#Macros) in the datapack. If you are using an earlier version, or do not use a datapack, then you cannot summon the entity directly at the position of the score, instead you have to summon the entity and then teleport it to your desired position.
 
 Below is an example of summoning a pig according to the set value in the scoreboard:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # Setup
@@ -132,7 +130,7 @@ tp @s 0 5 0
 
 Make sure the position you're using for the endgateway is in the loaded chunks. _If the `Age` tag is not set to a negative number, then End Gateways sometimes shoot out beacon beams, especially when they are newly created, so you might want to set the portal once and not every time you need it._
 
-Since version 1.20.5, the `ExitPortal` Compound tag has been replaced by the [Int Array](https://minecraft.wiki/w/NBT_format#Data_types) `exit_portal` tag (not a List).
+Since version 1.20.5, the `ExitPortal` Compound tag has been replaced by the :int_array: [Int Array](https://minecraft.wiki/w/NBT_format#Data_types) `exit_portal` tag (not a List).
 
 ```mcfunction
 # 1.20.5+
@@ -145,7 +143,7 @@ tp @s 0 5 0
 
 ### 3: Use an entity
 
-Summon an entity, use the above method to teleport the entity to the position, and then teleport the player to the entity. Here it is also important that the entity is `@s` from the moment you move it, in case it goes into unloaded chunks.  
+Summon an entity, use the [above method](#teleport-an-entity-to-the-position-set-in-a-score) to teleport the entity to the position, and then teleport the player to the entity. Here it is also important that the entity is `@s` from the moment you move it, in case it goes into unloaded chunks.  
 See [u/SanianCreations](https://www.reddit.com/u/SanianCreations) post about this [here](https://www.reddit.com/r/MinecraftCommands/comments/fd1lds/new_method_to_tp_to_scoreboard_values).
 
 ```mcfunction
@@ -164,14 +162,10 @@ kill @s
 
 ### 4: Binary Teleportation
 
-| 📝 Note |
-|---------|
-|This method works in bedrock too|
-
 You basically copy their score to some temporary score so you don't lose it when you modify it, and then you go through the different powers of 2 (hence the name), check if their score is above that and then teleport them relatively that far.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 execute as @a unless score @s xTmp matches 0 if score @s xTmp = @s xTmp run teleport @s 0 0 0

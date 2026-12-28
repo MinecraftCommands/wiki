@@ -58,7 +58,7 @@ The `<command>` you'll want to run is `/scoreboard players get <target> <objecti
 As an example, setting the nearest creeper's y-motion to 0.05 times the executer's `y_speed` score:
 
 ```mcfunction
-execute store result entity @e[type=creeper,limit=1,sort=nearest] Motion[1] double 0.05 run scoreboard players get @s y_speed
+execute store result entity @e[limit=1,sort=nearest,type=creeper] Motion[1] double 0.05 run scoreboard players get @s y_speed
 ```
 
 ## NBT --> NBT
@@ -66,11 +66,11 @@ execute store result entity @e[type=creeper,limit=1,sort=nearest] Motion[1] doub
 You can even store directly from an NBT path to another NBT path. For example, to have the nearest pig copy the nearest chicken's x-pos you can use `data modify` to copy one entity data to another entity, this even works for non-numeric data like :string: strings and :list: lists and preserves all decimal accuracy.
 
 ```mcfunction
-data modify entity @e[type=pig,limit=1,sort=nearest] Pos[0] set from entity @e[type=chicken,limit=1,sort=nearest] Pos[0]
+data modify entity @e[limit=1,sort=nearest,type=pig] Pos[0] set from entity @e[limit=1,sort=nearest,type=chicken] Pos[0]
 ```
 
 The other option is with `execute store`. Keep in mind though that command results are always cast to :int: integers, even when you just want to transfer from a :float: float to a :float: float.
 
 ```mcfunction
-execute store result entity @e[type=pig,limit=1,sort=nearest] Pos[0] double 0.01 run data get entity @e[type=chicken,limit=1,sort=nearest] Pos[0] 100
+execute store result entity @e[limit=1,sort=nearest,type=pig] Pos[0] double 0.01 run data get entity @e[limit=1,sort=nearest,type=chicken] Pos[0] 100
 ```

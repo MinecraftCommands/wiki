@@ -1,11 +1,9 @@
 # Give an item a custom tag to identify it by
 
 
-## Java
-
 For example, you want to give/summon/item an item, then later easily check if a player is wearing it on their head. 
 
-First, check out [this](https://drive.google.com/file/d/0B5GBricpOPLnSEJ2YW1ocldHVkE/view?usp=sharing&resourcekey=0-xlxvTptTpoQF-TTlFKaT_g) to get an understanding of an item's NBT structure. Note that scoreboard tags (like `@e[tag=blah]`) belong to the *dropped item entity*, and **not** the inventory item that it contains. Inventory items cannot have scoreboard tags, only the entities that contain them can (players, mules, item frames, dropped item entities, etc.). 
+Note that scoreboard tags (like `@e[tag=blah]`) belong to the *dropped item entity*, and **not** the inventory item that it contains. Inventory items cannot have scoreboard tags, only the entities that contain them can (players, mules, item frames, dropped item entities, etc.). 
 
 Normally Minecraft will remove any unknown NBT data (e.g: `data merge entity @e[limit=1] {Test:"blah"}` will be instantly removed, as that's not a valid tag for any entity), but this is not the case with NBT data in the item's `tag` tag (1.20.4 and below) or `custom_data` component (1.20.5 and above). As Minecraft leaves data in an item's `tag` tag / `custom_data` component intact, we can put anything we want there, and later test for it.
 
@@ -21,7 +19,7 @@ give @s <item>[<component>=<data>]
 give @s <item>{<nbt_data>}
 ```
 
-Now you can’t immediately specify your custom data, but you must first specify the `minecraft:custom_data` component (in the /give command you can omit namespace `minecraft:`) and specify your data inside this component.
+Now you can't immediately specify your custom data, but you must first specify the `minecraft:custom_data` component (in the /give command you can omit namespace `minecraft:`) and specify your data inside this component.
 
 The item's `tag` tag / `custom_data` component is also where all data from clear/item/give's `{data}` (1.20.4 and below) or `[<component>=<data>]` (1.20.5 and above) argument goes.
 
@@ -49,6 +47,7 @@ You can later test if it's in a players inventory like this:
 
 ```mcfunction
 # 1.20.5 and above
+execute if items entity @s container.* *[custom_data{my_custom_tag:true}]
 @a[nbt={Inventory:[{components:{"minecraft:custom_data":{my_custom_tag:true}}}]}]
 
 # 1.20.4 and below
@@ -60,10 +59,10 @@ Or test if it's dropped as an item entity like this:
 ```mcfunction
 # 1.20.5 and above
 execute as @e[type=item] if items entity @s contents *[custom_data~{my_custom_tag:true}]
-execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{my_custom_tag:true}}}}]
+execute if entity @e[nbt={Item:{components:{"minecraft:custom_data":{my_custom_tag:true}}}},type=item]
 
 # 1.20.4 and below
-execute if entity @e[type=item,nbt={Item:{tag:{my_custom_tag:true}}}]
+execute if entity @e[nbt={Item:{tag:{my_custom_tag:true}}},type=item]
 ```
 
 [How to detect a specific item in more detail](/wiki/questions/detectitem).
@@ -84,10 +83,41 @@ When using a loot table since version 1.20.5, you need to use the `minecraft:set
 Below are examples of loot tables for different versions. **For version 1.20.5+, two ways to set custom data are shown, but you should only use one.**
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
-# 1.20.5 and above
+# 26.3 and above
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_custom_data",
+              "tag": {
+                "my_custom_tag": true
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "my_custom_tag": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+# 1.20.5-26.2
 {
   "pools": [
     {
@@ -171,32 +201,4 @@ For example, the crafting recipe below (1.20.5+), which will give an item with t
     }
   }
 }
-```
-## Bedrock
-
-In bedrock we will need use a workaround, because we can't use custom tags.
-
-### Item data
-To get an item with specific data, you can use a number between `2,147,483,647` and `-2,147,483,648`.
-
-```mcfunction
-give <target> <item> <amount> <data>
-```
-So for example:
-
-```mcfunction
-give @s stick 1 5
-```
-
-This stick will have a data of 5, that we can detect with the `hasitem` argument like this:
-
-```mcfunction
-/effect @a[hasitem={item=stick,data=5}] speed
-```
-
-### Name with color codes
-As proposed by [u/V1beRater](https://www.reddit.com/user/V1beRater/) in [this Reddit post](https://www.reddit.com/r/MinecraftCommands/comments/xzbj5t/comment/irlhawd/). We can use color codes to change the name of an item of an apple to, for example, `§r§fApple`, which is indistinguishable from a normal apple name, but you can detect if it's dropped with this command:
-
-```mcfunction
-kill @e[type=item, name="§r§fApple"]
 ```

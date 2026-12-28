@@ -3,10 +3,10 @@
 
 ## Singe area
 ### Sphere selection
-This method selects players in a radius, `x y z` define the center, and `distance` the radius.In Java: `@a[x=0,y=90,z=0,distance=..6]` selects players up to 6 blocks away, it uses [ranges](/wiki/questions/range): `..a` = a or less, `a..` = a or more, `a..b` = between a and b. Bedrock uses `r` (max) and `rm` (min) instead of distance. It uses the entity position (center of feet).
+This method selects players in a radius, `x y z` define the center, and `distance` the radius.In Java: `@a[x=0,y=90,z=0,distance=..6]` selects players up to 6 blocks away, it uses [ranges](/wiki/questions/range): `..a` (a or less), `a..` (a or more), `a..b` (between a and b). It uses the entity position (center of feet).
 
 ### Cubic selection
-This method selects players in a box. `x y z` define the origin, `dx dy dz` define the size of the bounding box, keep in mind that `dx dy dz` add `1` on each axis (e.g. `x=37,dx=10` is `37` to `48`). Keep in mind that this checks any part of the hitbox not only entity position, so heads can count 
+This method selects players in a box. `x y z` define the origin, `dx dy dz` define the size of the bounding box, keep in mind that `dx dy dz` add `1` on each axis (e.g. `x=37,dx=10` is `37` to `48`). Furthermore, this checks any part of the hitbox not only entity position, so heads can count.
 
 ### Predicates 
 You can select entities using a `location_check` predicate.
@@ -16,20 +16,21 @@ You can select entities using a `location_check` predicate.
   "predicate": {
     "position": {
       "x": {
-        "min": 38.2,
-        "max": 41.7
+        "min": 38.2, "max": 41.7
+      },
+      "y": {
+        "min": 60, "max": 80
+      },
+      "z": {
+        "min": 40, "max": 80
       }
     }
   }
 }
 ```
-Unlike the `dx dy dz` arguments, this does not check for an entity's hitbox but for its position. For versions before 26.3 the `type` field is renamed to `condition`
+Unlike the `dx dy dz` arguments, this does not check for an entity's hitbox but for its position. For versions before 26.3 the `type` field is renamed to `condition`.
 
 ## Multiple areas
-
-| 📝 Note |
-|---------|
-|Java Syntax, but this can be applied to Bedrock just as well by changing the selector arguments to Bedrock Syntax. Instead of `distance=..X` use `r=X`, instead of `distance=X..Y` use `r=Y,rm=X` and instead of `distance=X..` use `rm=X`.|
 
 This mostly comes up as a question to change the gamemode in a certain area (e.g., spawn, safe zones, etc.), so we will focus on that, but this can be applied to any use case. For questions to do something once a player enters a single area, [look here](/wiki/questions/runonce).
 
@@ -69,15 +70,15 @@ If for some reason you want to keep commandBlockOutput on and don't want your ou
 
 If you need to check if the player is in one of several spherical areas, for example to switch gamemode to adventure, then you can use some kind of entity as an anchor to check if the player is nearby.
 
-For versions before 1.17 you can use :armor_stand: armor_stand or area_effect_cloud, but since version 1.17 it is strongly recommended to use an [marker entity](https://minecraft.wiki/w/Marker) to mark a place.
+For versions before 1.17 you can use :armor_stand: `armor_stand` or :area_effect_cloud: `area_effect_cloud`, but since version 1.17 it is strongly recommended to use an [marker entity](https://minecraft.wiki/w/Marker) to mark a place.
 
 ```mcfunction
 # Summon marker
 summon marker <pos> {Tags:["adventure_area"]}
 
 # Command blocks / tick function
-execute as @a[gamemode=survival] at @s if entity @e[type=marker,tag=adventure_area,distance=..X,limit=1] run gamemode adventure
-execute as @a[gamemode=adventure] at @s unless entity @e[type=marker,tag=adventure_area,distance=..X,limit=1] run gamemode survival
+execute as @a[gamemode=survival] at @s if entity @e[tag=adventure_area,distance=..X,limit=1,type=marker] run gamemode adventure
+execute as @a[gamemode=adventure] at @s unless entity @e[tag=adventure_area,distance=..X,limit=1,type=marker] run gamemode survival
 ```
 
 `X - distance at which players should be switched into adventure mode.`
@@ -88,11 +89,12 @@ To make placing markers more convenient, you can give a spawn_egg containing a m
 # 1.17 - 1.20.4
 give @s bat_spawn_egg{EntityTag:{id:"minecraft:marker",Tags:["adventure_area"]},display:{Name:'{"text":"Adventure Area Marker","italic":false}'}}
 
-# 1.20.5+
+# 1.20.5-1.21.4
 give @s minecraft:bat_spawn_egg[entity_data={id:"minecraft:marker",Tags:["adventure_area"]},item_name='"Adventure Area Marker"']
-```
 
-Because in bedrock edition we can't give a custom spawn egg (some exceptions apply, see [give custom item in Bedrock](wiki/questions/giveitembedrock)), you will need to manually tag the entity with the `/tag` command and use :armor_stand: `armor_stand` instead of `marker`.
+# 1.21.5+
+give @s minecraft:bat_spawn_egg[entity_data={id:"minecraft:marker",Tags:["adventure_area"]},item_name="Adventure Area Marker"]
+```
     
 ### Block layer
 
@@ -105,6 +107,10 @@ For example, you want to create an area on your map where the player will be det
 execute as @a at @s if block ~ -63 ~ red_concrete run say You have been found!
 ```
 
+<p style="text-align: center;">
+<img src="/wiki/assets/images/areas.png" alt="Block layer mode" width="300px">
+</p>
+
 ### Predicates
 
 If you need to check multiple cubic, spherical or cylindrical areas, you can also use [predicates](https://minecraft.wiki/w/Predicate) in datapack or command blocks (1.20.5+).
@@ -114,7 +120,7 @@ In a predicate, you can use the `minecraft:alternative` (1.14-1.19.4) or `minecr
 Below is an example of a predicate for checking three cubic areas:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">Example predicate</summary>
+  <summary>Example predicate</summary>
 
 ```json
 {
@@ -180,5 +186,5 @@ Below is an example of a predicate for checking three cubic areas:
   ]
 }
 ```
-For versions before 26.3 the `type` field is renamed to `condition`
+For versions before 26.3 the `type` field is renamed to `condition`.
 </details>

@@ -16,7 +16,7 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 - [NBT Studio](https://github.com/tryashtar/nbt-studio) (tryashtar)
 - [NBTExplorer](http://www.minecraftforum.net/forums/mapping-and-modding/minecraft-tools/1262665-nbtexplorer-nbt-editor-for-windows-and-mac) (jaquadro)
 - [Web NBT Editor](https://irath96.github.io/webNBT/) (irath96)
-- [NBT Workbench](https://rttv.ca) ([On GitHub](https://github.com/RealRTTV/nbtworkbench)) (RealRTTV)
+- [NBT Workbench](https://rttv.ca/nbtworkbench) ([On GitHub](https://github.com/RealRTTV/nbtworkbench)) (RealRTTV)
 - [Tag checker](http://www.mediafire.com/file/n38fgnjnr0q113d/PCN+1.4.zip) (pca006132)
 - [Web NBT Validator](https://www.soltoder.com/NBTLint/#{Hello:%22reddit%22,Test:{Int:267,Short:345s,TooLarge:9999999999,%221.12%20Compatible%22:[I;1,2,3]}}) (AjaxGb)
 - [1.16 UUID Converter](https://www.soltoder.com/mc-uuid-converter/) (AjaxGb)

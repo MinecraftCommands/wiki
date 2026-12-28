@@ -56,6 +56,8 @@ execute as @a[tag=moving] run say I'm moving
 tag @a remove moving
 ```
 
+_The method used to detect when the score changes: [detect a change in score](/wiki/questions/changeofscore)_
+
 ## Sneaking
 
 ## Predicate
@@ -90,7 +92,7 @@ scoreboard players reset @a sneak_time
 
 ### Crawling
 
-The main approach to detect crawling is to check the size of the hitbox, since it decreases in vertical size. Keep in mind that flying with an elytra and swimming also produce the same hitbox so you will need to account for these scenarios too. You can watch a full tutorial by Infernal Device here: https://youtube.com/watch?v=uldA-_sUgpw.
+The main approach to detect crawling is to check the size of the hitbox, since it decreases in vertical size. Keep in mind that flying with an elytra and swimming also produce the same hitbox so you will need to account for these scenarios too. You can watch a full [tutorial by Infernal Device here](https://youtube.com/watch?v=uldA-_sUgpw).
 
 [![Infernal Device's Video on crawling](https://img.youtube.com/vi/uldA-_sUgpw/0.jpg)](https://www.youtube.com/watch?v=uldA-_sUgpw)
 
@@ -131,6 +133,3 @@ scoreboard objectives add play_time minecraft:play_time
 # Command block
 execute as @a[scores={time_since_rest=0,scores=play_time=1..}] run say sleeping
 ```
-
-## Bedrock
-For bedrock, check this detailed article https://wiki.bedrock.dev/commands/detect-movements.

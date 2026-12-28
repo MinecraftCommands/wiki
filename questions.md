@@ -1,12 +1,5 @@
 # Common Questions
 
-## Why is my execute command broken (bedrock)?
-
-Because in 1.19.50, the [new execute syntax](https://learn.microsoft.com/en-us/minecraft/creator/documents/commandsnewexecute) became mandatory, so you'll need to switch to that. See also [this information on bedrock.dev](https://wiki.bedrock.dev/commands/new-execute.html).
-
-## Why is my give command broken (java)?
-In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with structured "components". Learn more in [this article](https://minecraft.wiki/w/Item_format/1.20.5).
-
 ## How do I...
 
 ### Items
@@ -15,7 +8,6 @@ In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with struct
 [Give an item a custom tag to identify it by?](/wiki/questions/customitemtag)  
 [Select players with exactly X of a certain item?](/wiki/questions/amountitems)  
 [Detect rightclick or leftclick (on an item)?](/wiki/questions/itemclick)  
-[Give a special item (Bedrock)?](/wiki/questions/giveitembedrock)  
 [Change an item while it's in the players inventory?](/wiki/questions/modifyinventory)  
 [Do custom crafting?](/wiki/questions/customcrafting)  
 [Make a shop? / Buy items?](/wiki/questions/shop)  
@@ -23,7 +15,7 @@ In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with struct
 ### Scores
 
 [Generate a random number?](/wiki/questions/randomnumber)  
-[Store an NBT value to a score, and vice versa?](/wiki/questions/nbttransfer) **(1.13+ only)**  
+[Store an NBT value to a score, and vice versa?](/wiki/questions/nbttransfer)  
 [Check if a score is equal to, greater than, or less than another score?](/wiki/questions/scorecompare)  
 [Find an entity that has the same score as another entity?](/wiki/questions/findsamescoreentity)  
 [Summon/Teleport an entity/player at/to a position defined in a score?](/wiki/questions/movetoscore)  
@@ -42,21 +34,22 @@ In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with struct
 [Store a players inventory (and give it back later)?](/wiki/questions/storeinventory)  
 [Detect a player looking at something (entity / position)?](/wiki/questions/lookat)  
 [Detect the player moving/sneaking/crawling/sleeping?](/wiki/questions/movement)  
+[Apply motion to the player?](/wiki/questions/playermotion)  
 
 ### Conditions
 
 [Do conditions with functions?](/wiki/questions/functionconditions)  
 [Do something if a command block *wasn't* successful?](/wiki/questions/blockinvert)  
 [Check if there are exactly X players (or entities) matching a selector?](/wiki/questions/numplayers)  
+[Detect when it's daytime/nighttime?](/wiki/questions/timecheck)  
 
 ### Entities
 
-[Do something (e.g: kill) to the entity I just found with /execute if entity (testfor)?](/wiki/questions/tagentity)  
 [Make one mob attack another mob/player?](/wiki/questions/angermob)  
 [Summon an entity/projectile flying in the direction the player is looking?](/wiki/questions/shootfacing)  
-[Detect when a mob has died](/wiki/questions/mobdeaths)  
+[Detect when a mob has died?](/wiki/questions/mobdeaths)  
 [Make hostile mobs friendly / disable PvP?](/wiki/questions/hostilefriendly)  
-[Setup, configure and add multiple dialogues to NPCs?](/wiki/questions/npc)  
+[Detect when the player hits a mob/other player?](/wiki/questions/hitdetection)  
 
 ### Misc
 
@@ -65,8 +58,9 @@ In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with struct
 [Make a scoreboard ID system?](/wiki/questions/linkentity)   
 [Do raycasting?](/wiki/questions/raycast)   
 [Make a circle (of blocks / entities)?](/wiki/questions/makecircle)  
-[Add custom commands](/wik/questions/customcommands)  
-[Get the player username](/wiki/questions/getusername)  
+[Add custom commands?](/wiki/questions/customcommands)  
+[Get the player username?](/wiki/questions/getusername)  
+[Create per player storages?](/wiki/questions/playerstorage)  
 
 ## What is...
 
@@ -74,11 +68,18 @@ In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with struct
 [a range? / those two dots `..`?](/wiki/questions/range)  
 [command context?](/wiki/questions/commandcontext)  
 [escaping?](/wiki/questions/escaping)  
-[An NBT path](/wiki/questions/nbtpath)  
+[An NBT path?](/wiki/questions/nbtpath)  
+[The output log?](/wiki/questions/outputlog)  
+
+<p id="end-of-article" style="color: #de0000; text-align: center;" hidden>No more articles matched your search <a href="/wiki/questions" style="color: #de0000; text-decoration: underline;" class="link-override">[Clear Search]</a></p>
+
+## Why is my give command broken?
+In 1.20.5, unstructured NBT for item stacks (tag field) was replaced with structured "components". Learn more in [this article](https://minecraft.wiki/w/Item_format/1.20.5).
 
 ## How do I... (1.12 and below only)
 
-[Select an entity with *multiple* scoreboard tags?](/wiki/questions/multipletags)
+[Select an entity with *multiple* scoreboard tags?](/wiki/questions/multipletags)  
+[Do something (e.g: kill) to the entity I just found with /execute if entity (testfor)?](/wiki/questions/tagentity)  
 
 
 ## Still needed articles

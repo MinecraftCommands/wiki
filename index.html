@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MinecraftCommands Wiki</title>
+  <meta name="description" content="MinecraftCommands wiki for datapacks and command blocks java and bedrock" />
+  <link rel="icon" type="image/x-icon"
+    href="https://raw.githubusercontent.com/MinecraftCommands/discord-server-assets/refs/heads/main/logos/default_static.png">
+  <style>
+    body {
+      margin: 0;
+    }
+
+    body,
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-size: 16px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    body::before {
+      display: table;
+      content: "";
+    }
+
+    h1 {
+      font-size: 2em;
+      margin: 0.67em 0;
+    }
+
+    body::after {
+      display: table;
+      clear: both;
+      content: "";
+    }
+
+    body p,
+    body blockquote,
+    body ul,
+    body ol,
+    body dl,
+    body table,
+    body pre {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    body h1,
+    body h2,
+    body h3,
+    body h4,
+    body h5,
+    body h6 {
+      margin-top: 24px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    body h1 {
+      padding-bottom: 0.3em;
+      font-size: 2em;
+      border-bottom: 1px solid #eaecef;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      margin: 0;
+    }
+
+    a {
+      color: #0366d6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container-lg {
+      max-width: 1012px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    p,
+    a {
+      box-sizing: border-box;
+      font-weight: 600;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: #8b8b8b;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #000000;
+    }
+
+    button:active {
+      background: #6b6b6b;
+      box-shadow: inset 1px 1px 0 #4a4a4a, inset -1px -1px 0 #ffffff;
+    }
+
+    button {
+      font-family: monospace;
+      font-size: 14px;
+      color: #e0e0e0;
+      padding: 6px 16px;
+      background: #7b7b7b;
+      border: 2px solid #373737;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #4a4a4a;
+      cursor: pointer;
+      /* width: 49%; */
+    }
+
+    .search-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .search-container input {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px;
+      border: 1px solid #555;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .card {
+      background-color: #d1d2d4;
+      border-radius: 10px;
+      padding: 3px;
+      margin: 10px;
+      padding-left: 20px;
+    }
+
+    .title {
+      font-size: 1.3em;
+      margin: 0.67em 0;
+      text-decoration: underline rgba(3, 102, 214, 0.4);
+    }
+
+    * {
+      padding: 3px;
+    }
+
+    .button-row {
+      display: flex;
+      /* gap: 12px; */
+      /* width: 100%; */
+    }
+
+    .button-row .button {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        "icon title"
+        "desc desc";
+      align-items: center;
+      column-gap: 12px;
+    }
+
+    .card img {
+      grid-area: icon;
+      width: 36px;
+      height: 36px;
+    }
+
+    .card .title {
+      grid-area: title;
+    }
+
+    .card p {
+      grid-area: desc;
+      margin-bottom: 5px;
+    }
+
+    .dark-mode-button {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 90px;
+      max-width: 30%;
+      max-height: 20%;
+    }
+
+    .dark-mode h6 {
+      color: #ffffff;
+    }
+
+    .dark-mode a {
+      color: #4da3ff;
+    }
+
+    .dark-mode a:hover {
+      color: #82cfff;
+    }
+
+    .dark-mode {
+      background-color: #2c2f33;
+      color: #ffffff;
+      scrollbar-color: #555 #1E1E1E;
+    }
+
+    .dark-mode .card {
+      background-color: #1E1E1E;
+    }
+
+    .dark-mode input,
+    .dark-mode textarea,
+    .dark-mode select {
+      background-color: #23272a;
+      color: #ffffff;
+      border: 1px solid #555;
+    }
+  </style>
+</head>
+
+<body>
+  <button class="dark-mode-button" aria-label="Toggle dark mode" onclick="switchTheme()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v3m0 16v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M1 12h3m16 0h3M4.2 19.8l2.1-2.1m11.4-11.4 2.1-2.1"/>
+    </svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
+    </svg>
+</button>
+  <div class="container-lg px-3 my-5 markdown-body">
+
+    <h1 id="minecraftcommands-wiki">MinecraftCommands Wiki</h1>
+    <div class="search-container"><input type="search" placeholder="Search articles..." aria-label="Search articles"></div>
+    <div class="button-row">
+      <button class="button"
+        onclick='window.location.href = "https://minecraftcommands.github.io/wiki/questions?q=" + document.querySelector("input").value;'>Search
+        Java Article</button><span> </span>
+      <button class="button"
+        onclick='window.location.href = "https://minecraftcommands.github.io/wiki/bcquestions?q=" + document.querySelector("input").value;'>Search
+        Bedrock Article</button>
+    </div>
+
+    <div class="card-list">
+      <div class="card">
+        <img
+          src="https://raw.githubusercontent.com/MinecraftCommands/discord-server-assets/refs/heads/main/emojis/java_edition.png"
+          alt="">
+        <a href="/wiki/questions" class="title">Common Questions for Java Edition</a>
+        <p>Sometimes variations of the same problem get asked frequently, this page should have solutions to them.</p>
+      </div>
+      <div class="card">
+        <img
+          src="https://raw.githubusercontent.com/MinecraftCommands/discord-server-assets/refs/heads/main/emojis/bedrock_edition.png"
+          alt="">
+        <a href="/wiki/bcquestions" class="title">Common Questions for Bedrock Edition</a>
+        <p>Sometimes variations of the same problem get asked frequently, this page should have solutions to them.</p>
+      </div>
+      <div class="card">
+        <img src="https://minecraft.wiki/images/Book_JE2_BE2.png" alt="">
+        <a href="/wiki/resources" class="title">Java Resources</a>
+        <p>A list of utilities and references relating to command blocks and map making.</p>
+      </div>
+      <div class="card">
+        <img src="https://minecraft.wiki/images/Book_JE2_BE2.png" alt="">
+        <a href="/wiki/bcresources" class="title">Bedrock Codebase Resources</a>
+        <p>A list of utilities and references relating to command blocks and map making.</p>
+      </div>
+      <div class="card">
+        <img
+          src="https://raw.githubusercontent.com/MinecraftCommands/discord-server-assets/refs/heads/main/bots/emojis/mcdoc_boolean.png"
+          alt="">
+        <a href="/wiki/debugging" class="title">Debugging Commands</a>
+        <p>Common problems and mistakes, along with general debugging tips.</p>
+      </div>
+      <div class="card">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect x='4' y='4' width='6' height='24' rx='1' fill='%23e53935'/%3E%3Crect x='13' y='12' width='6' height='16' rx='1' fill='%23fdd835'/%3E%3Crect x='22' y='20' width='6' height='8' rx='1' fill='%2343a047'/%3E%3C/svg%3E"
+          alt="" />
+        <a href="/wiki/optimising" class="title">Optimising Commands</a>
+        <p>How to make your commands less laggy.</p>
+      </div>
+      <div class="card">
+        <img
+          src="https://raw.githubusercontent.com/MinecraftCommands/discord-server-assets/refs/heads/main/bots/emojis/mcdoc_string.png"
+          alt="">
+        <a href="/wiki/CONTRIBUTING" class="title">Contribute</a>
+        <p>Learn how to contribute to make the wiki better.</p>
+      </div>
+      <div class="card">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%235865F2' viewBox='0 0 24 24'%3E%3Cpath d='M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z'/%3E%3C/svg%3E"
+          alt="" />
+        <a href="https://discord.gg/9wNcfsH" target="_blank" class="title">Discord</a>
+        <p>Join the discord to get help or post about your creations.</p>
+      </div>
+      <div class="card">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FF4500' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z'/%3E%3C/svg%3E"
+          alt="" />
+        <a href="https://reddit.com/r/MinecraftCommands/new" target="_blank" class="title">Reddit</a>
+        <p>Join the subreddit to get help or post about your creations.</p>
+      </div>
+
+    </div>
+
+  </div>
+</body>
+<script>
+  let isDarkMode = localStorage.getItem("minecraftcommandswiki_darkmode") !== null;
+  function switchTheme() {
+    isDarkMode = !isDarkMode;
+    reloadTheme()
+    const btn = document.querySelector('.dark-mode-button');
+    if (btn) btn.setAttribute('aria-pressed', String(isDarkMode));
+  }
+  function reloadTheme() {
+    const body = document.body;
+    if (isDarkMode) {
+      body.classList.add('dark-mode');
+      localStorage.setItem("minecraftcommandswiki_darkmode", "true")
+    } else {
+      localStorage.removeItem("minecraftcommandswiki_darkmode")
+      body.classList.remove('dark-mode');
+    }
+  }
+  reloadTheme()
+</script>
+
+</html>

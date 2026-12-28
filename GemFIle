@@ -1,0 +1,8 @@
+source "https://rubygems.org"
+
+gem "github-pages", group: :jekyll_plugins
+
+# gem install bundler
+# bundle install
+# bundle exec jekyll serve
+# For local tests, change _config baseurl: "/wiki"

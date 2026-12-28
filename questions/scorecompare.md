@@ -5,7 +5,7 @@
 
 ### 1.13 and above
 
-In 1.13, the [`if score`](https://minecraft.wiki/w/Commands/execute#(if%7Cunless)_score) execute subcommand makes this a lot easier. The syntax you'll want is:
+The [`if score`](https://minecraft.wiki/w/Commands/execute#(if%7Cunless)_score) execute subcommand allows exactly this. The syntax you'll want is:
 
 ```mcfunction
 execute if score <target> <targetObjective> (<|<=|=|>|>=) <source> <sourceObjective> run <command>
@@ -26,8 +26,8 @@ execute if score @p money = @p cost run <command>
 You can also use `matches` to check for a [range](/wiki/questions/range) if you want to always check for a given range and don't want to store that in a different scoreboard:
 
 ```mcfunction
-execute if score @s diamonds matches 1..4 run say I have somewhere between 1 and 4 diamonds in my inventory.
-execute if entity @s[scores={diamonds=1..4}] run say I have somewhere between 1 and 4 diamonds in my inventory.
+execute if score @s diamonds matches 1..4 run say My score is between 1 and 4.
+execute if entity @s[scores={diamonds=1..4}] run say My score is between 1 and 4.
 ```
 
 ### 1.12 and below
@@ -62,7 +62,7 @@ For example, select all players whose `kills` score is greater than their `death
 Since version 1.20.5 can also compare values in storage directly, without copying values to the scoreboard. Below is an example of using the `minecraft:value_check` condition to compare values in storage.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # Example storage
@@ -114,7 +114,7 @@ For `entity_score` condition, you can compare the value of the selected entity w
 Example to compare that players score `kills` >= score `deaths`:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 # execute if score @s kills >= @s deaths
@@ -140,7 +140,7 @@ For the <= operator, simply replace `"min"` with `"max"` in the predicate above.
 But if you want to check that score `kills` > `deaths`, then checking in the predicate will be a little more complicated. So, we need to do two checks: first check that `kills` >= `deaths`, AND the second check is the inversion of the condition `kills` <= `deaths`.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 # execute if score @s kills > @s deaths
@@ -183,7 +183,7 @@ For versions before 26.3 the `"type": "minecraft:entity_scores"` and `"type": "m
 If you need to check that `kills` = `deaths` score, then you can do one range check, where `"min"` and `"max"` are the same score.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 # execute if score @s kills = @s deaths

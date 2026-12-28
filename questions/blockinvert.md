@@ -1,11 +1,11 @@
 # Do something if a command block *wasn't* successful
 
 
-## Java
+## 1.13+
 
-| 📝 Note |
-|---------|
-|in 1.13+ we can use `execute unless ...` instead|
+In 1.13+ we can use `execute unless ...` instead, read also [conditions for functions](/wiki/questions/functionconditions).
+
+## Pre-1.13
 
 (This is for command blocks only. For functions, [see here](/wiki/questions/functionconditions))
 
@@ -29,17 +29,11 @@ execute if block ~ ~ ~1 command_block{SuccessCount:0}
 say Command didn't succed
 ```
 
-[Example image](http://i.imgur.com/Syq4crm.png).
+<p style="text-align: center;">
+<img src="http://i.imgur.com/Syq4crm.png" alt="Example image" width="300px">
+</p>
 
 The first command is whatever you want to check wasn't successful.  
 In the second command you must adjust `~ ~ ~1 command_block` to match the location and type of the first block. For example, it may be `~-1 ~ ~ chain_command_block`.  
 
 The third command is conditional, and is whatever you want to happen when the first command fails.
-
-## Bedrock
-
-Because we can't access the `SuccessCount` in bedrock we will need to use a comparator pointing into a block that has a wall redstone torch to invert the output. Keep in mind that redstone is not run every tick. Furthermore, for `if` conditions we can use `unless` instead. For example
-
-```mcfunction
-execute unless entity @e[r=5] run say Nobody is within 5 blocks!
-```

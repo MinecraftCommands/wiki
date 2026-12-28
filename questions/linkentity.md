@@ -3,8 +3,6 @@
 
 _Also known as a **scoreboard ID system**_.
 
-## Java
-
 Sometimes there is a need to link two entities together in a logical fashion. In Minecraft, we can achieve this by giving both entities the same scoreboard score. In this article, we'll be linking an entity to a player.
 
 For example, let's create a dummy scoreboard for player/entity IDs.
@@ -43,11 +41,14 @@ If you are using a datapack, then you can use the command above in the tick func
 execute store result score @s ID run scoreboard players add #new ID 1
 ```
 
-**And we're done, every player has a unique ID**. Now we can just copy the ID score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity#method-2-store-the-score-in-a-fake-player-first) to find the entity with the same score (aka the linked entity).
+**And we're done, every player has a unique ID**. Now we can just copy the ID score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity) to find the entity with the same score (aka the linked entity).
+
+```mcfunction
+scoreboard players operation @n[type=!player] ID = @p ID
+```
 
 ***
 
-## Java and Bedrock
 
 | 📝 Note |
 |---------|
@@ -100,4 +101,4 @@ execute as @a[tag=addId] run scoreboard players add $total id 1
 tag @a remove addId
 ```
 
-**And we're done, every player has a unique ID**. Now we can just copy the id score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity) to find the entity with the same score (aka the linked entity).
+**And we're done, every player has a unique ID**. Now we can just copy the ID score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity) to find the entity with the same score (aka the linked entity).

@@ -1,11 +1,9 @@
 # Detect a change of score
 
 
-_Both Java and Bedrock_
-
 If you need to detect when and if a score of a player has changed, there are two ways to go about this. This is generally most useful if you're using a scoreboard objective that changes because of something the player is doing (e.g., clicking, attacking, sneaking) or the game is doing to the player (e.g., taking damage, change of health and hunger).
 
-If you are changing the score yourself, it is generally advised to also do the effects to the player yourself, as you're changing the score anyways (which is currently the case in 100% of the time in Bedrock), but in some edge cases this can still be useful to do anyways.
+If you are changing the score yourself, it is generally advised to also do the effects to the player yourself, as you're changing the score anyways, but in some edge cases this can still be useful to do anyways.
 
 ## The destructive method
 
@@ -39,4 +37,4 @@ execute as @a if score @s health > @s health.tmp run say My health has increased
 execute as @a run scoreboard players operation @s health.tmp = @s health
 ```
 
-The first command detects if the health is not the same as the value in the last tick, and the second and third command detects if the value incremented or decreased. The last command updates the `health.tpm` scoreboard to be the same as the current health.
+The first command detects if the `health` (health score criteria) is not the same as the value in the last tick, and the second and third command detects if the value incremented or decreased. The last command updates the `health.tmp` (dummy score criteria) scoreboard to be the same as the current health.

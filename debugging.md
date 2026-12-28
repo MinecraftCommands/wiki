@@ -57,7 +57,7 @@ This page details information on common problems you might have with a command, 
   * When editing world generation and other experimental features you need to leave and rejoin the world in order to save changes (or restart the server).
 * Check that you're saving to the place you think you're saving to (right world, right namespace), and running the function you intend to
 * Recursive/looping functions will run `maxCommandChainLength`/`max_command_chain_lenght` commands in one tick, then stop, the default value of this gamerule is `65536`
-  * To check if a function did **not** end (so it has been cut off by this gamerule) you can set a scoreboard value of a [fakeplayer](wiki/questions/fakeplayer) to 1, run all commands and set it to 0 after that (that command should be the last one in the whole tick). In the next tick you can check if the value is 1 or 0, if it's 1, the function has been cutted.
+  * To check if a function did **not** end (so it has been cut off by this gamerule) you can set a scoreboard value of a [fakeplayer](/wiki/questions/fakeplayer) to 1, run all commands and set it to 0 after that (that command should be the last one in the whole tick). In the next tick you can check if the value is 1 or 0, if it's 1, the function has been cutted.
 * Make sure the tick/load function tag is specifying the correct function
 * Functions can not run any command that requires a higher level permission than 2.
   * You can override this if you set `function-level-permission` in `server.properties` to a higher number
@@ -84,9 +84,9 @@ This page details information on common problems you might have with a command, 
 
 * In some situations, selectors have player bias (will select players first, even if another entity is closer) or sender bias (will select the command's executor first, even if another entity is closer to the specified `x,y,z`). 
     * [See this post for more details](https://www.reddit.com/r/MinecraftCommands/comments/5url0r/selector_bias_info/ddwdek9/)
-* Break down your selector into parts to see what is causing the issue. If you have `@e[type=zombie,tag=playing]`, try `@e[type=zombie]` and `@e[tag=playing]` separately
+* Break down your selector into parts to see what is causing the issue. If you have `@e[tag=playing,type=zombie]`, try `@e[type=zombie]` and `@e[tag=playing]` separately
 * Try using `/say` to check whether it's the selector or the rest of your command that's not working, make sure you have chat enabled in client options
-* In 1.12 and below, you cannot include more than one argument of the same type in a selector. `@e[tag=x,tag=y,tag=z]` will act the same as just `@e[tag=z]`, ignoring the previous arguments. You can find a solution to this problem [cheking nbt](/wiki/questions/multipletags)
+* In 1.12 and below, you cannot include more than one argument of the same type in a selector. `@e[tag=x,tag=y,tag=z]` will act the same as just `@e[tag=z]`, ignoring the previous arguments. You can find a solution to this problem [cheking nbt](/wiki/question/multipletags)
 * Dropped item entities can have scoreboard values and tags, items in an inventory cannot. An item picked up then dropped will no longer have scoreboard values and will lose all tags applied to it
 * [Selector arguments](http://minecraft.wiki/Commands#Target_selector_arguments) usually specify a maximum value, and adding `m` (or `_min` for scores) will specify a minimum value. E.G (in older versions):
      * `l=9` will select anyone level 9 and **below**, `lm=9` will select anyone with level 9 and **above**
@@ -102,7 +102,7 @@ This page details information on common problems you might have with a command, 
 * Some commands like `/data` or `/damage` in Java edition can only select one target
   * The command `/data merge entity @e[type=armor_stand] {Invisible:1b}` will **not** work
     * You can use `/execute` to select more than one entity, so `/execute as @e[type=armor_stand] run data merge entity @s {Invisible:1b}` will work and modify the data of every loaded :armor_stand: `armor_stand`
-  * You can add a `limit`, so `/data merge entity @e[type=armor_stand,limit=1,sort=nearset] {Invisible:1b}` will work and will select the nearest :armor_stand: `armor_stand`
+  * You can add a `limit`, so `/data merge entity @e[limit=1,sort=nearset,type=armor_stand] {Invisible:1b}` will work and will select the nearest :armor_stand: `armor_stand`
     * In 1.21 you can use `@n` to select the nearest entity instead of `@e[limit=1,sort=nearest]`
 * `sort` has no effect if `limit` is not specified
   * The selector `@e[sort=nearest]` is the same as `@e`, you will need to use `@e[limit=1,sort=nearest]` (or `@n` in 1.21+) in order to select the nearest entity

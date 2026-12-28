@@ -17,7 +17,7 @@ Example of SNBT:
 }
 ```
 
-We are not going to explain in full depth what NBT is, since this focuses on NBT paths, more information can be found on the wiki: https://minecraft.wiki/w/NBT_format.
+We are not going to explain in full depth what NBT is, since this focuses on NBT paths, more information can be found on [The Minecraft Wiki](https://minecraft.wiki/w/NBT_format).
 
 ## Data paths
 
@@ -33,7 +33,7 @@ Here is the conversion between SNBT and paths:
 | SNBT Example                                      | Expression                            | Description                                                  |
 | ------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------ |
 | `{foo:"example"}`                                 | `foo`                                 | Specifies the root element's child named `foo`               |
-| `{foo:{bar:"example"}}`                           | `foo.bar`                             | Specifies `foo`’s child named `bar`                          |
+| `{foo:{bar:"example"}}`                           | `foo.bar`                             | Specifies `foo`'s child named `bar`                          |
 | `{list:["element1","element2"]}`                  | `list[0]`                             | Specifies the first element of `list` (must be a list/array) |
 | `{list:[{child:"value"}]}`                        | `list[0].child`                       | Specifies the child `child` of the first element             |
 | `{list:["a","b","c"]}`                            | `list[-1]`                            | Specifies the last element of `list`                         |

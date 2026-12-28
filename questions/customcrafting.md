@@ -1,7 +1,6 @@
 # Do custom crafting (with NBT)
 
 
-## Java
 The vanilla crafting system does not support NBT data. Although 1.20.5 added the ability to create recipes with custom crafting data, it still does not support custom data for ingredients. This article provides several ways to create custom crafts that support custom items for both the result and the ingredients.
 
 | 📝 Note |
@@ -10,13 +9,13 @@ The vanilla crafting system does not support NBT data. Although 1.20.5 added the
 
 ----
 
-### Floor Crafting
+## Floor Crafting
 
 The easiest way to create a custom craft is to use floor crafting. You can create crafting recipes with any ingredients and for each recipe you only need 1 command block, which makes it easy to create many recipes without creating an excessive load on the server.
 
 Below is a detailed example of creating a floor crafting command.
 
-First, let’s introduce custom ingredients and how much of each ingredient is needed:
+First, let's introduce custom ingredients and how much of each ingredient is needed:
 
 ```mcfunction
 # Example custom ingredients
@@ -70,8 +69,8 @@ execute ... summon area_effect_cloud store success score @s craft_anim run ...
 And add several command blocks that will show particles and play sound:
 
 ```mcfunction
-execute at @e[type=area_effect_cloud,scores={craft_anim=1}] run particle minecraft:reverse_portal ~ ~.2 ~ 0 0 0 0.025 100
-execute at @e[type=area_effect_cloud,scores={craft_anim=1}] run playsound minecraft:entity.evoker.prepare_wololo neutral @a
+execute at @e[scores={craft_anim=1},type=area_effect_cloud] run particle minecraft:reverse_portal ~ ~.2 ~ 0 0 0 0.025 100
+execute at @e[scores={craft_anim=1},type=area_effect_cloud] run playsound minecraft:entity.evoker.prepare_wololo neutral @a
 ```
 
 **Note: These commands must be strictly at the end of the chain of command blocks with floor crafting recipes!** If you have several recipes, then these commands should be after all the recipes.
@@ -81,8 +80,8 @@ And now here is a complete example for floor crafting which uses only one comman
 ```mcfunction
 # Command blocks / tick function
 execute at @a as @e[type=item,distance=..6,nbt={OnGround:true,Item:{id:"minecraft:emerald",Count:2b,tag:{some:true}}}] at @s if block ~ ~ ~ air store success entity @s Age short 6000 store success entity @e[type=item,distance=..0.5,limit=1,nbt={OnGround:true,Item:{id:"minecraft:diamond",Count:1b,tag:{custom:true}}}] Age short 6000 store success entity @e[type=item,distance=..0.5,limit=1,nbt={OnGround:true,Item:{id:"minecraft:redstone",Count:5b,tag:{data:true}}}] Age short 6000 summon area_effect_cloud store success score @s craft_anim run summon item ~ ~ ~ {Fire:20s,Item:{id:"minecraft:shulker_box",Count:1b,tag:{BlockEntityTag:{Items:[{Slot:0b,id:"minecraft:ender_eye",Count:1b,tag:{display:{Name:'{"text":"Some Custom Result","italic":false}'}}}]}}}}
-execute at @e[type=area_effect_cloud,scores={craft_anim=1}] run particle minecraft:reverse_portal ~ ~.2 ~ 0 0 0 0.025 100
-execute at @e[type=area_effect_cloud,scores={craft_anim=1}] run playsound minecraft:entity.evoker.prepare_wololo neutral @a
+execute at @e[scores={craft_anim=1},type=area_effect_cloud] run particle minecraft:reverse_portal ~ ~.2 ~ 0 0 0 0.025 100
+execute at @e[scores={craft_anim=1},type=area_effect_cloud] run playsound minecraft:entity.evoker.prepare_wololo neutral @a
 ```
 
 **Note:** You can have as many crafting ingredients in one recipe as you want, you are only limited by the long command block length of 32k characters.
@@ -97,13 +96,13 @@ give @s redstone[minecraft:custom_data={data:true},item_name='"Some Redstone"']
 
 # Command blocks / tick function
 execute at @a as @e[type=item,distance=..6,nbt={OnGround:true,Item:{id:"minecraft:emerald",count:2,components:{"minecraft:custom_data":{some:true}}}}] at @s if block ~ ~ ~ air store success entity @s Age short 6000 store success entity @e[type=item,distance=..0.5,limit=1,nbt={OnGround:true,Item:{id:"minecraft:diamond",count:1,components:{"minecraft:custom_data":{custom:true}}}}] Age short 6000 store success entity @e[type=item,distance=..0.5,limit=1,nbt={OnGround:true,Item:{id:"minecraft:redstone",count:5,components:{"minecraft:custom_data":{data:true}}}}] Age short 6000 summon area_effect_cloud store success score @s craft_anim run summon item ~ ~ ~ {Fire:20s,Item:{id:"minecraft:shulker_box",count:1,components:{"minecraft:container":[{slot:0,item:{id:"minecraft:ender_eye",count:1,components:{"minecraft:item_name":'{"text":"Some Custom Result"}'}}}]}}}
-execute at @e[type=area_effect_cloud,scores={craft_anim=1}] run particle minecraft:reverse_portal ~ ~.2 ~ 0 0 0 0.025 100
-execute at @e[type=area_effect_cloud,scores={craft_anim=1}] run playsound minecraft:entity.evoker.prepare_wololo neutral @a
+execute at @e[scores={craft_anim=1},type=area_effect_cloud] run particle minecraft:reverse_portal ~ ~.2 ~ 0 0 0 0.025 100
+execute at @e[scores={craft_anim=1},type=area_effect_cloud] run playsound minecraft:entity.evoker.prepare_wololo neutral @a
 ```
 
 ----
 
-### Custom Dropper Crafting
+## Custom Dropper Crafting
 
 Another popular way to create custom crafts that support NBT data is to use custom dropper crafting. This method uses a dropper / dispenser interface to simulate the crafting grid as the crafting\_table. This method is more difficult to implement, but looks much better than floor crafting.
 
@@ -122,20 +121,20 @@ This crafting method consists of two parts: the controller and the recipes.
 The controller is a command block that detects the placement of a spawn_egg to install a dropper block, as well as to remove the support entity when the block is destroyed by the player and return a spawn_egg to the player.
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See commands</summary>
+  <summary>See commands</summary>
 
 ```mcfunction
 # Command blocks (controller) for 1.19.4 - 1.20.4
-execute at @e[type=item_display,tag=custom_crafting,tag=placing] run setblock ~ ~ ~ dropper[facing=up]{CustomName:'"Custom Crafting Table"'}
-tag @e[type=item_display,tag=custom_crafting,tag=placing] remove placing
-execute as @e[type=item_display,tag=custom_crafting] at @s unless block ~ ~ ~ dropper[facing=up] run data modify entity @e[type=item,distance=..1,nbt={Item:{id:"minecraft:dropper"}},limit=1] Item set value {id:"minecraft:bat_spawn_egg",Count:1b,tag:{EntityTag:{id:"minecraft:item_display",Tags:["custom_crafting","placing"],Rotation:[0f,0f],brightness:{sky:10,block:10},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.5f,0f],scale:[1.01f,1.01f,1.01f]},item:{id:"minecraft:crafting_table",Count:1b}},display:{Name:'"Custom Crafting Table"'}}}
-execute as @e[type=item_display,tag=custom_crafting] at @s unless block ~ ~ ~ dropper[facing=up] run kill @s
+execute at @e[tag=custom_crafting,tag=placing,type=item_display] run setblock ~ ~ ~ dropper[facing=up]{CustomName:'"Custom Crafting Table"'}
+tag @e[tag=custom_crafting,tag=placing,type=item_display] remove placing
+execute as @e[tag=custom_crafting,type=item_display] at @s unless block ~ ~ ~ dropper[facing=up] run data modify entity @e[type=item,distance=..1,nbt={Item:{id:"minecraft:dropper"}},limit=1] Item set value {id:"minecraft:bat_spawn_egg",Count:1b,tag:{EntityTag:{id:"minecraft:item_display",Tags:["custom_crafting","placing"],Rotation:[0f,0f],brightness:{sky:10,block:10},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.5f,0f],scale:[1.01f,1.01f,1.01f]},item:{id:"minecraft:crafting_table",Count:1b}},display:{Name:'"Custom Crafting Table"'}}}
+execute as @e[tag=custom_crafting,type=item_display] at @s unless block ~ ~ ~ dropper[facing=up] run kill @s
 
 # Command blocks (controller) for 1.20.5+
-execute at @e[type=item_display,tag=custom_crafting,tag=placing] run setblock ~ ~ ~ dropper[facing=up]{CustomName:'"Custom Crafting Table"'}
-tag @e[type=item_display,tag=custom_crafting,tag=placing] remove placing
-execute as @e[type=item_display,tag=custom_crafting] at @s unless block ~ ~ ~ dropper[facing=up] run data modify entity @e[type=item,distance=..1,nbt={Item:{id:"minecraft:dropper"}},limit=1] Item set value {id:"minecraft:bat_spawn_egg",count:1,components:{"item_name":'"Custom Crafting Table"',"minecraft:entity_data":{id:"minecraft:item_display",Tags:["custom_crafting","placing"],Rotation:[0f,0f],brightness:{sky:10,block:10},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.5f,0f],scale:[1.01f,1.01f,1.01f]},item:{id:"minecraft:crafting_table",count:1}}}}
-execute as @e[type=item_display,tag=custom_crafting] at @s unless block ~ ~ ~ dropper[facing=up] run kill @s
+execute at @e[tag=custom_crafting,tag=placing,type=item_display] run setblock ~ ~ ~ dropper[facing=up]{CustomName:'"Custom Crafting Table"'}
+tag @e[tag=custom_crafting,tag=placing,type=item_display] remove placing
+execute as @e[tag=custom_crafting,type=item_display] at @s unless block ~ ~ ~ dropper[facing=up] run data modify entity @e[type=item,distance=..1,nbt={Item:{id:"minecraft:dropper"}},limit=1] Item set value {id:"minecraft:bat_spawn_egg",count:1,components:{"item_name":'"Custom Crafting Table"',"minecraft:entity_data":{id:"minecraft:item_display",Tags:["custom_crafting","placing"],Rotation:[0f,0f],brightness:{sky:10,block:10},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.5f,0f],scale:[1.01f,1.01f,1.01f]},item:{id:"minecraft:crafting_table",count:1}}}}
+execute as @e[tag=custom_crafting,type=item_display] at @s unless block ~ ~ ~ dropper[facing=up] run kill @s
 ```
 
 </details>
@@ -147,13 +146,13 @@ Recipes can be made as separate command blocks. Each recipe is a separate comman
 Below is a schematic representation of the command to check the recipe:
 
 ```mcfunction
-execute at @e[type=item_display,tag=custom_crafting] if block ~ ~ ~ dropper{Items:[<check_recipe>]} run data modify block ~ ~ ~ Items set value [{Slot:<slot>},<result_craft_data>]
+execute at @e[tag=custom_crafting,type=item_display] if block ~ ~ ~ dropper{Items:[<check_recipe>]} run data modify block ~ ~ ~ Items set value [{Slot:<slot>},<result_craft_data>]
 ```
 
 Now you can create a ready-made command for the recipe. Below is an example of crafting without checking custom NBT tags for compactness, but you can add any NBT data for verification:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See commands</summary>
+  <summary>See commands</summary>
 
 ```
 # Example recipe
@@ -168,10 +167,10 @@ R - minecraft:redstone
 
 ```mcfunction
 # Command block (recipe) for 1.19.4 - 1.20.4
-execute at @e[type=item_display,tag=custom_crafting] if block ~ ~ ~ dropper{Items:[{Slot:0b,id:"minecraft:emerald",Count:1b}, {Slot:2b,id:"minecraft:emerald",Count:1b}, {Slot:3b,id:"minecraft:redstone",Count:1b}, {Slot:4b,id:"minecraft:diamond",Count:1b}, {Slot:5b,id:"minecraft:redstone",Count:1b}, {Slot:6b,id:"minecraft:redstone",Count:1b}, {Slot:7b,id:"minecraft:redstone",Count:1b}, {Slot:8b,id:"minecraft:redstone",Count:1b}]} run data modify block ~ ~ ~ Items set value [{Slot:4b,id:"minecraft:ender_eye",Count:1b,tag:{custom_result:true,display:{Name:'{"text":"Some Custom Result","italic":false}'}}}]
+execute at @e[tag=custom_crafting,type=item_display] if block ~ ~ ~ dropper{Items:[{Slot:0b,id:"minecraft:emerald",Count:1b}, {Slot:2b,id:"minecraft:emerald",Count:1b}, {Slot:3b,id:"minecraft:redstone",Count:1b}, {Slot:4b,id:"minecraft:diamond",Count:1b}, {Slot:5b,id:"minecraft:redstone",Count:1b}, {Slot:6b,id:"minecraft:redstone",Count:1b}, {Slot:7b,id:"minecraft:redstone",Count:1b}, {Slot:8b,id:"minecraft:redstone",Count:1b}]} run data modify block ~ ~ ~ Items set value [{Slot:4b,id:"minecraft:ender_eye",Count:1b,tag:{custom_result:true,display:{Name:'{"text":"Some Custom Result","italic":false}'}}}]
 
 # Command block (recipe) for 1.20.5+
-execute at @e[type=item_display,tag=custom_crafting] if items block ~ ~ ~ container.0 emerald[custom_data~{some:true}] unless items block ~ ~ ~ container.1 * if items block ~ ~ ~ container.2 emerald[custom_data~{some:true}] if items block ~ ~ ~ container.3 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.4 diamond[custom_data~{custom:true}] if items block ~ ~ ~ container.5 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.6 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.7 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.8 redstone[custom_data~{data:true}] run data modify block ~ ~ ~ Items set value [{Slot:4b,id:"minecraft:ender_eye",count:1b,components:{"minecraft:custom_data":{custom_result:true},"minecraft:item_name":'"Some Custom Result"'}}]
+execute at @e[tag=custom_crafting,type=item_display] if items block ~ ~ ~ container.0 emerald[custom_data~{some:true}] unless items block ~ ~ ~ container.1 * if items block ~ ~ ~ container.2 emerald[custom_data~{some:true}] if items block ~ ~ ~ container.3 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.4 diamond[custom_data~{custom:true}] if items block ~ ~ ~ container.5 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.6 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.7 redstone[custom_data~{data:true}] if items block ~ ~ ~ container.8 redstone[custom_data~{data:true}] run data modify block ~ ~ ~ Items set value [{Slot:4b,id:"minecraft:ender_eye",count:1b,components:{"minecraft:custom_data":{custom_result:true},"minecraft:item_name":'"Some Custom Result"'}}]
 ```
 
 </details>
@@ -179,14 +178,14 @@ execute at @e[type=item_display,tag=custom_crafting] if items block ~ ~ ~ contai
 **Note:** Empty slots that do not contain a recipe item will be ignored, so if the player leaves any items in these slots, then these items will be deleted. To avoid this, you can add, in addition to checking the block data, to check that there are no items in the empty slots using the `unless data block` subcommand. Each slot requires a separate subcommand:
 
 ```mcfunction
-execute at @e[type=item_display,tag=custom_crafting] if block ~ ~ ~ dropper{Items:[<check_recipe>]} unless data block ~ ~ ~ Items[{Slot:<empty_slot>}] unless data block ~ ~ ~ Items[{Slot:<empty_slot>}] run data modify ...
+execute at @e[tag=custom_crafting,type=item_display] if block ~ ~ ~ dropper{Items:[<check_recipe>]} unless data block ~ ~ ~ Items[{Slot:<empty_slot>}] unless data block ~ ~ ~ Items[{Slot:<empty_slot>}] run data modify ...
 ```
 
 ----
 
-### Custom Knowledge Book Crafting
+## Custom Knowledge Book Crafting
 
-#### Before 1.20
+### Before 1.20
 
 Before version 1.20 you could create custom crafts using the Knowledge Book method, however **this method does not support creating custom crafts with NBT data for ingredients, only for the result**.
 
@@ -206,7 +205,7 @@ And when creating all recipe advancements, you use recipe root advancement as th
 Below is an example of how to implement this approach:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See datapck</summary>
+  <summary>See datapck</summary>
 
 ```json
 # recipe example:some_custom_result (1.15-1.20.4)
@@ -302,9 +301,9 @@ recipe take @s example:more_custom_result
 
 </details>
 
-The obvious disadvantages of this method are the inability to create a craft with custom ingredients, and if you give yourself all the recipes, it will give you all the custom items, but you still won’t be able to have your custom crafts in the recipe book.
+The obvious disadvantages of this method are the inability to create a craft with custom ingredients, and if you give yourself all the recipes, it will give you all the custom items, but you still won't be able to have your custom crafts in the recipe book.
 
-#### After 1.20
+### After 1.20
 
 Starting with version 1.20, a new advancement trigger was added - `recipe_crafted`. This one triggers when you have crafted the specified craft, but not just unlocked it. Therefore you don't need to take recipes and you can have your crafts in the craft book, although these crafts will appear as knowledge\_book.
 
@@ -313,7 +312,7 @@ You can now use this advancement trigger to check the NBT data of the ingredient
 Below is an example for creating an advancement for a custom craft, which must have ingredients with NBT data to get the craft result. Only the changes in this version are shown here, the rest of the code is unchanged:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See datapack</summary>
+  <summary>See datapack</summary>
 
 ```json
 # advancement example:recipe/some_custom_result
@@ -395,14 +394,14 @@ clear @s knowledge_book
 
 **Important!** The player can still use regular items in crafting, but then the advancement will not work and the player will only craft the knowledge\_book. To avoid this, you need to create a more complex crafting system.
 
-#### 1.20.5 and above
+### 1.20.5 and above
 
 Version 1.20.5 also added the ability to create crafts with custom data, but only for the craft result - NOT for ingredients. Therefore, if you want to use custom items in crafting, then in this version it will be the same as described for the previous version.
 
 If you only need a custom item as a result of crafting, then now you can use only one recipe file and you do not need to use advancements and functions:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See datapck</summary>
+  <summary>See datapck</summary>
 
 ```json
 # recipe example:some_custom_result
@@ -437,76 +436,3 @@ If you only need a custom item as a result of crafting, then now you can use onl
 </details>
 
 **Note:** If you use a custom tag for an item like `custom:1`, then the recipe will give you an item with the tag `custom:1b` due to the conversion of :json: JSON to NBT format.
-
-## Bedrock edition addon
-In bedrock edition, you can use addons to make custom recepies, all recipes are stored in the recipes :folder: folder in the behavior pack root.
-
-You can make a custom recepie for the following blocks:
-* Crafting:
-  * crafting_table
-  * stonecutter
-  * smithing_table
-* Cooking and Smelting:
-  * furnace
-  * blast_furnace
-  * smoker
-  * campfire
-  * soul_campfire
-* Brewing:
-  * brewing_stand
-* Education:
-  * material_reducer
-
-You can also make [custom crafting tables](https://wiki.bedrock.dev/blocks/block-components.html#crafting-table)
-
-Here is an example of a shaped recipe from the bedrock wiki:
-
-<details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
-
-```json
-{
-  "format_version": "1.17.41",
-  "minecraft:recipe_shaped": {
-    "description": {
-      "identifier": "wiki:cold_steel_sword"
-    },
-    "tags": ["crafting_table", "altar"],
-    "pattern": [
-      "X",
-      "X",
-      "I"
-    ],
-    "key": {
-      "X": "wiki:cold_steel",
-      "I": "minecraft:stick"
-    },
-    "unlock": [
-      {
-        "item": "wiki:cold_steel"
-      },
-      {
-        "item": "minecraft:wool",
-        "data":  3
-      },
-      {
-        "context": "PlayerInWater"
-      }
-    ],
-    "result": "wiki:cold_steel_sword"
-  }
-}
-```
-
-</details>
-
-A quick explanation:
-* `format_version` is the minecraft version, it is recomended to use the last relase.
-* The `description` holds the holds the `identifier` of a recipe
-* `tags` are the list of interfaces were the crafting can be used
-* `pattern` is the position of the ingridients in order to get the result
-* `key` specifies what item is fro every letter from `pattern`
-* `unlock` specifies what will unlock the recipe
-* `result` specifies what item you will get when crafting this recipe
-
-You can find a detailed tutorial [in the bedrock wiki](https://wiki.bedrock.dev/loot/recipes.html) that contains information about other blocks such as furnances or brewing stands.

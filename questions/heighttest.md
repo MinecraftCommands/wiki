@@ -33,7 +33,7 @@ This will detect any players below `-30`
 
 ## Predicate
 
-Predicates have a built-in check for the `y` values (alongside with the other axis). Keep in mind that this is Java exclusive and will need a datapack if you are in pre-1.20.5.
+Predicates have a built-in check for the `y` values (alongside with the other axis). This requires a datapack if you are in pre-1.20.5.
 
 ```json
 {

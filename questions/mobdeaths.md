@@ -1,8 +1,6 @@
 # Detect when a mob has died
 
 
-This article applies to Java Edition only. For Bedrock Edition, the method is described in this wiki article: [Detect the player killing entities and players](/wiki/questions/playerkills#bedrock)
-
 When a mob begins to play the death animation, then this mob cannot be selected using the target selector, this is the main difficulty in detecting the death of a mob, but there are still several ways to do this, but each has its own limitations. Each of the methods listed below is completely resistant to unloading mobs from loaded chunks, and there will be no false positives.
 
 ----
@@ -46,7 +44,7 @@ Key points:
 Here's a quick example to detect if any skeleton type with the tag some\_tag was killed by a player:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 # advancement example:killed_skeleton
@@ -88,7 +86,7 @@ say Skeleton with tag some_tag has died.
 For versions before 26.3 the advancement syntax is a little different, but the main idea is still the same:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```json
 {
@@ -129,7 +127,7 @@ Key points:
 * this requires using a datapack (for versions 1.16 - 1.19.3)
 * can check any data of a mob that died, including tags, score, etc.
 * preliminary mob setup is required
-* can determine the location of a mob’s death
+* can determine the location of a mob's death
 * mob death can be detected with any cause of death
 * does not work for mobs that already have a passenger
 * can check mob despawn
@@ -144,19 +142,19 @@ From version 1.19.4 you can also add a marker entity as passenger to an existing
 
 ```mcfunction
 summon marker ~ ~ ~ {Tags:["death_detector","set_ride"]}
-ride @e[type=marker,tag=death_detector,tag=set_ride,limit=1] mount <mob>
-tag @e[type=marker,tag=set_ride] remove set_ride
+ride @e[tag=death_detector,tag=set_ride,limit=1,type=marker] mount <mob>
+tag @e[tag=set_ride,type=marker] remove set_ride
 ```
 
 On versions 1.16 - 1.19.3, the only way to check this mob is to use the [predicate](https://minecraft.wiki/w/Predicate) in the datapack:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # function example:tick
-execute as @e[type=marker,tag=death_detector,predicate=example:death_mob] run function example:death_mob
-execute as @e[type=marker,tag=death_detector,predicate=example:despawn_mob] run function example:despawn_mob
+execute as @e[tag=death_detector,predicate=example:death_mob,type=marker] run function example:death_mob
+execute as @e[tag=death_detector,predicate=example:despawn_mob,type=marker] run function example:despawn_mob
 
 # function example:death_mob
 say Mob is dead!
@@ -197,14 +195,14 @@ As of version 1.19.4, you can use the [execute on vehicle](https://minecraft.wik
 
 ```mcfunction
 # Command blocks
-execute as @e[type=marker,tag=death_detector] on vehicle unless data entity @s {DeathTime:0s} run say This mob is dying!
-execute as @e[type=marker,tag=death_detector] on vehicle unless data entity @s {DeathTime:0s} on passengers run kill @s
+execute as @e[tag=death_detector,type=marker] on vehicle unless data entity @s {DeathTime:0s} run say This mob is dying!
+execute as @e[tag=death_detector,type=marker] on vehicle unless data entity @s {DeathTime:0s} on passengers run kill @s
 ```
 
 However, this implementation on command blocks may cause lags due to NBT checks every tick, so it is recommended to use a [check delay](/wiki/questions/blockdelay) or use a datapack with [schedule function](https://minecraft.wiki/w/Commands/schedule):
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # function example:load
@@ -212,8 +210,8 @@ function example:loops/1s
 
 # function example:loops/1s
 schedule function example:loops/1s 1s
-execute as @e[type=marker,tag=death_detector] on vehicle unless data entity @s {DeathTime:0s} run function example:death_mob
-execute as @e[type=marker,tag=death_detector,predicate=example:despawn_mob] run function example:despawn_mob
+execute as @e[tag=death_detector,type=marker] on vehicle unless data entity @s {DeathTime:0s} run function example:death_mob
+execute as @e[tag=death_detector,predicate=example:despawn_mob,type=marker] run function example:despawn_mob
 
 # function example:death_mob
 say Mob is dead!
@@ -253,7 +251,7 @@ After detecting the death of a mob, it is also necessary to remove the UUID from
 Below is an example to check the death of any mob that has the `death_check` tag:
 
 <details markdown="1">
-  <summary style="color: #e67e22; font-weight: bold;">See example</summary>
+  <summary>See example</summary>
 
 ```mcfunction
 # function example:load

@@ -41,7 +41,6 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 ### References
 
 * [Creating a resource pack guide](http://minecraft.wiki/Tutorials/Creating_resource_pack_add-ons) (Wiki)
-* [Changing entity models guide](http://minecraft.wiki/Tutorials/Changing_Minecraft_entity_models) (Wiki)
 * [Sounds list](https://minecraft.wiki/Sounds.json/Bedrock_Edition_values) (Wiki)
 
 # Behavior packs
