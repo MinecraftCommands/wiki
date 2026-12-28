@@ -1,6 +1,6 @@
 # Detect when it's daytime/nighttime
 
-If you want the command to run once it changes from day to night or vice versa, :command_block: impulse unconditional needs redstone command block, if you want the command to run every tick it's day or night, use :repeating_command_block: repeating unconditional always active command blocks.
+If you want the command to run once it changes from day to night or vice versa, :command_block: impulse unconditional needs redstone command block, if you want the command to run every tick it's day or night, use :repeating_command_block: repeating unconditional needs redstone command blocks.
 
 ## Creaking hearts
 
