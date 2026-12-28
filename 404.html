@@ -11,7 +11,6 @@
   <script>
     let url = new URL(window.location.href);
     let path = url.pathname;
-
     function navigateIfSafe(candidateUrl) {
       if (!candidateUrl) return;
       if (isSameOrigin(candidateUrl)) { window.location.href = candidateUrl; }
@@ -61,7 +60,7 @@
       "compasstoplayer": ["playercompass", "compassplayer"],
       "raycast": ["raycasting", "ray", "raycasts"],
       "makecircle": ["createcircle", "drawcircle"],
-      "customcommands": ["customcommand", "triggercommand", "commandcustom"],
+      "customcommands": ["customcommand", "triggercommand", "commandcustom", "command"],
       "fakeplayer": ["fakeplayers", "fakeplayerscore"],
       "range": ["2dots", "twodots", "ranges"],
       "commandcontext": ["cmdcontext", "atvsas", "contextcommand", "asvsat"],
@@ -72,39 +71,43 @@
       "outputlog": ["logoutput", "log", "output", "contentlog", "latest.log", "crashreport"],
       "playerstorage": ["perplayerstorage", "playerstore", "playerdb", "database", "playerdatabase", "perplayerdatabase"],
       "shop": ["buy", "sell", "shoping", "money", "trade"],
-    }
+    };
 
-    if (path.endsWith("/") && path !== "/") {
-      url.pathname = path.slice(0, -1);
-      navigateIfSafe(url.href);
-    }
-    if (/^\/wiki\/(faqs|faq|question|w)(\/|$)/.test(path)) {
-      url.pathname = path.replace(/^\/wiki\/(faqs|faq|question|w)(\/|$)/, "/wiki/questions$2");
-      navigateIfSafe(url.href);
-    }
-    if (/^\/wiki\/(bcquestions|bc|pe|bedrockedition|bedrockquestions)(\/|$)/.test(path)) {
-      url.pathname = path.replace(/^\/wiki\/(bedrock|bc|pe|bedrockedition|bedrockquestions)(\/|$)/, "/wiki/bcquestions$2");
-      navigateIfSafe(url.href);
-    }
-    let newPath = path.replace(/(\+|_|-|%20)/g, "");
-    if (newPath !== path) { url.pathname = newPath; navigateIfSafe(url.href); }
+    (() => {
+      if (path.endsWith("/") && path !== "/") {
+        url.pathname = path.slice(0, -1);
+        return navigateIfSafe(url.href);
+      }
+      if (/^\/wiki\/(faqs|faq|q|question|w|java|javaedition)(\/|$)/.test(path)) {
+        url.pathname = path.replace(/^\/wiki\/(faqs|faq|q|question|w|java|javaedition)(\/|$)/, "/wiki/questions$2");
+        return navigateIfSafe(url.href);
+      }
+      if (/^\/wiki\/(bc|be|pe|bedrockedition|bedrock|bedrockquestions)(\/|$)/.test(path)) {
+        url.pathname = path.replace(
+          /^\/wiki\/(bc|be|pe|bedrockedition|bedrock|bedrockquestions)(\/|$)/,
+          "/wiki/bcquestions$2"
+        );
+        return navigateIfSafe(url.href);
+      }
+      let newPath = path.replace(/(\+|_|-|%20)/g, "");
+      if (newPath !== path) { url.pathname = newPath; return navigateIfSafe(url.href); }
 
-    // question redirects
-    if (path.startsWith("/wiki/questions/") || path.startsWith("/wiki/bcquestions/")) {
-      for (const key in redirects) {
-        for (const alias of redirects[key]) {
-          if (
-            path.endsWith("/" + alias) ||
-            path.includes("/" + alias + "/") ||
-            path.includes("/" + alias + "?")
-          ) {
-            url.pathname = url.pathname.replace(alias, key);
-            navigateIfSafe(url.href);
-            break;
+      // question redirects
+      if (path.startsWith("/wiki/questions/") || path.startsWith("/wiki/bcquestions/")) {
+        for (const key in redirects) {
+          for (const alias of redirects[key]) {
+            if (
+              path.endsWith("/" + alias) ||
+              path.includes("/" + alias + "/") ||
+              path.includes("/" + alias + "?")
+            ) {
+              url.pathname = url.pathname.replace(alias, key);
+              return navigateIfSafe(url.href);
+            }
           }
         }
       }
-    }
+    })();
   </script>
   <style>
     body {
@@ -181,7 +184,6 @@
     }
   </style>
 </head>
-
 <body>
   <main>
     <div class="container">

@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <p>
               You are viewing the Bedrock Edition version of this article.
               Looking for Java Edition?
-              <a href="#" onclick="window.location.href = window.location.pathname.replace( '/bcquestions/', '/questions/' );">Switch to Java Edition →</a>
+              <a href="#" onclick="window.location.href = window.location.pathname.replace( '/bcquestions', '/questions' );">Switch to Java Edition →</a>
           </p>
       </div>
       `);
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <p>
               You are viewing the Java Edition version of this article.
               Looking for Bedrock Edition?
-              <a href="#" onclick="window.location.href = window.location.pathname.replace( '/questions/', '/bcquestions/' );">Switch to Bedrock Edition →</a>
+              <a href="#" onclick="window.location.href = window.location.pathname.replace( '/questions', '/bcquestions' );">Switch to Bedrock Edition →</a>
           </p>
       </div>
       `);
@@ -113,12 +113,12 @@ document.addEventListener("DOMContentLoaded", function () {
             This article is irrelevant for this version of the game.
             Either this is easily accomplishable and does not require workarounds unlike in Java Edition,
             or it is completely impossible (like modifying NBT).
-            <a href="#" onclick="window.location.href = window.location.pathname.replace( '/bcquestions/', '/questions/' );">Switch to Java Edition →</a>
+            <a href="#" onclick="window.location.href = window.location.pathname.replace( '/bcquestions', '/questions' );">Switch to Java Edition →</a>
         </p>
     </div>
     `);
   if (document.querySelector("#java-irrelevant")) {
-    window.location.href = window.location.pathname.replace('/questions/', '/bcquestions/');
+    window.location.href = window.location.pathname.replace('/questions', '/bcquestions');
   };
 
   // emoji index
@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
-  if (["/wiki/questions/", "/questions/", "/wiki/bcquestions/", "/bcquestions/"].includes(location.pathname)) {
+  if (["/wiki/questions/", "/questions/", "/wiki/bcquestions/", "/bcquestions","/wiki/questions", "/questions", "/wiki/bcquestions", "/bcquestions"].includes(location.pathname)) {
     const links = articles.flatMap(section => section.links);
     document.querySelectorAll("a:not(.toc-link)").forEach(link => {
       const article = links.find(article => link.href.includes(article.id));
