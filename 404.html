@@ -78,13 +78,13 @@
         url.pathname = path.slice(0, -1);
         return navigateIfSafe(url.href);
       }
-      if (/^\/wiki\/(faqs|faq|question|w|java)(\/|$)/.test(path)) {
-        url.pathname = path.replace(/^\/wiki\/(faqs|faq|question|w|java)(\/|$)/, "/wiki/questions$2");
+      if (/^\/wiki\/(faqs|faq|q|question|w|java|javaedition)(\/|$)/.test(path)) {
+        url.pathname = path.replace(/^\/wiki\/(faqs|faq|q|question|w|java|javaedition)(\/|$)/, "/wiki/questions$2");
         return navigateIfSafe(url.href);
       }
-      if (/^\/wiki\/(bc|pe|bedrockedition|bedrock|bedrockquestions)(\/|$)/.test(path)) {
+      if (/^\/wiki\/(bc|be|pe|bedrockedition|bedrock|bedrockquestions)(\/|$)/.test(path)) {
         url.pathname = path.replace(
-          /^\/wiki\/(bc|pe|bedrockedition|bedrock|bedrockquestions)(\/|$)/,
+          /^\/wiki\/(bc|be|pe|bedrockedition|bedrock|bedrockquestions)(\/|$)/,
           "/wiki/bcquestions$2"
         );
         return navigateIfSafe(url.href);
