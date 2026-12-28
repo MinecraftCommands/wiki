@@ -1,0 +1,210 @@
+.token.comment {color: #008000;}
+.dark-mode .token.comment {color: #5b7f44;}
+.token.macro {color: #ffd000;}
+.token.command {color: #9800c6;}
+.dark-mode .token.command {color: #c678dd;}
+.token.resource {color: #1179cd;}
+.dark-mode .token.resource {color: #4b97d5;}
+.token.property {color: #e06c75;}
+.token.string {color: #549d3b;}
+.dark-mode .token.string {color: #7fbf6a;}
+.token.boolean {color: #56b6c2;}
+.token.number {color: #d19a66;}
+.token.punctuation {color: #0093c4;}
+.token.selector {color: #e19146;}
+.dark-mode .token.selector {color: #d19a66;}
+.token.fakeplayer {color: #ff8800;}
+.token.operator {
+  color: #e06c75;
+  background: none
+}
+.token.coordinate {color: #56b6c2;}
+.token.nbt {color: #61afef;}
+.token.nbtpath {color: #be5046;}
+.token.uuid {
+  color: #d19a66;
+  font-style: italic;
+}
+.token.keyword {color: #0093c4;}
+.token.angle-word {
+  color: #5a1a01;
+  background-color: #ffe3b3;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+.dark-mode .token.angle-word {
+  color: #910000;
+  background-color: #56b6c2;
+}
+a[href^="http"]:not([href*="minecraftcommands.github.io"])::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+.emoji {
+  height: 1.4em;
+  width: auto;
+  image-rendering: crisp-edges
+}
+.dark-mode {
+  background-color: #2c2f33;
+  color: #ffffff;
+  scrollbar-color: #555 #1E1E1E;
+}
+.dark-mode h6 {color: #ffffff;}
+.dark-mode a {color: #4da3ff;}
+.dark-mode a:hover {color: #82cfff;}
+.dark-mode table {border-collapse: collapse;}
+.dark-mode th, .dark-mode td {
+  border: 1px solid #555;
+  padding: 6px;
+}
+.dark-mode th {background-color: #2c2f33;}
+.dark-mode code {
+  background-color: #1e2124;
+  color: #ffcb6b;
+  text-shadow: none;
+}
+.dark-mode pre {background: black !important;}
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+  background-color: #23272a;
+  color: #ffffff;
+  border: 1px solid #555;
+}
+.dark-mode blockquote {
+  border-left: 4px solid #555;
+  color: #ccc;
+}
+.dark-mode :not(pre)>code[class*="language-"] {background: #000000;}
+.dark-mode td {background-color: #18191b;}
+.dark::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.dark::-webkit-scrollbar-track {
+  background: #1E1E1E;
+}
+.dark::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 6px;
+}
+.dark::-webkit-scrollbar-thumb:hover {background: #777;}
+.dark-mode .scroller {
+  scrollbar-color: #555 #1E1E1E;
+  scrollbar-width: thin;
+}
+code::selection,
+.token::selection {
+  background-color: #3a7bd5 !important;
+  color: #ffffff;
+}
+code::-moz-selection {
+  background-color: #3a7bd5 !important;
+  color: #ffffff;
+}
+.dark-mode-button {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 10px;
+}
+.skip-link:focus-visible {
+  left: 10px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  z-index: 1000;
+}
+.dark-mode .highlight {
+  background-color: #2c2f33;
+}
+.edition-notice {
+  padding: 6px 12px 0px 12px;
+  margin: 8px 0;
+  border: 1px solid #d0d7de;
+  border-left: 4px solid #4da3ff;
+  border-radius: 4px;
+  background-color: #f6f8fa;
+}
+.dark-mode .edition-notice {
+  background-color: #1e2124;
+  border-color: #444;
+  border-left-color: #4da3ff;
+}
+.dark-mode img {background-color: inherit;}
+.wiki-sidebar {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+}
+button {
+  font-family: monospace;
+  font-size: 14px;
+  color: white;
+  padding: 6px 10px;
+  background: #7b7b7b;
+  border: 2px solid #373737;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #4a4a4a;
+  cursor: pointer;
+}
+button:hover, button:focus-visible {outline: 2px solid #4da3ff;}
+button:focus-visible {outline: 2px solid #4da3ff;}
+button:active {
+  background: #6b6b6b;
+  box-shadow: inset 1px 1px 0 #4a4a4a, inset -1px -1px 0 #ffffff;
+}
+.sidebar {
+  position: fixed;
+  top: 80px;
+  left: 10px;
+  bottom: 0;
+  width: 200px;
+  padding: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #f5f2f0;
+  border-radius: 10px;
+  z-index: 10;
+}
+.dark-mode .sidebar {background-color: #555;}
+.sidebar-section {
+  margin-bottom: 20px;
+}
+.sidebar-section-title {
+  font-weight: bold;
+  font-size: 1.05em;
+  margin-bottom: 7px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #555;
+}
+.sidebar-section a {
+  display: block;
+  padding: 5px 8px;
+}
+summary {
+  color: #FF865F;
+  font-weight: bold
+}
+.search-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.search-container input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  font-size: 16px;
+}
+pre[class*="language-"] {
+  font-size: 85%
+}

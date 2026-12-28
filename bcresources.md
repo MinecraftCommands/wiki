@@ -6,20 +6,6 @@ Looking for resources for the normal Java PC edition? [Click here for Java/PC re
 
 Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or create a [GitHub issue](https://github.com/MinecraftCommands/wiki/issues) if you've found a useful tool or reference that you think would fit here.
 
-  - [Documentation](#documentation)
-  - [NBT](#nbt)
-    - [Utilities](#utilities)
-    - [Resources](#resources)
-  - [World editing](#world-editing)
-    - [Utilities](#utilities)
-  - [Resource packs](#resource-packs)
-    - [Utilities](#utilities)
-    - [References](#references)
-- [Behavior packs](#behavior-packs)
-    - [References](#references)
-- [Commands](#commands)
-    - [References](#references)
-
 ## Documentation
 
 * [Online documentation](https://bedrock.dev) (TheDestruc7i0n)
@@ -55,7 +41,6 @@ Submit a [pull request](https://github.com/MinecraftCommands/wiki/pulls) or crea
 ### References
 
 * [Creating a resource pack guide](http://minecraft.wiki/Tutorials/Creating_resource_pack_add-ons) (Wiki)
-* [Changing entity models guide](http://minecraft.wiki/Tutorials/Changing_Minecraft_entity_models) (Wiki)
 * [Sounds list](https://minecraft.wiki/Sounds.json/Bedrock_Edition_values) (Wiki)
 
 # Behavior packs

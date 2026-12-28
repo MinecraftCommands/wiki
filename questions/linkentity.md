@@ -1,13 +1,9 @@
 # Link an entity to another entity / to a player
 
+
 _Also known as a **scoreboard ID system**_.
 
-* [Java](#java)
-* [Java and Bedrock](#java-and-bedrock)
-
-## Java
-
-Sometimes there is a need to link two entities together in a logical fashion. In Minecraft, we can achieve this by giving both entities the same scoreboard score. In this article we'll be linking an entity to a player.
+Sometimes there is a need to link two entities together in a logical fashion. In Minecraft, we can achieve this by giving both entities the same scoreboard score. In this article, we'll be linking an entity to a player.
 
 For example, let's create a dummy scoreboard for player/entity IDs.
 
@@ -45,11 +41,14 @@ If you are using a datapack, then you can use the command above in the tick func
 execute store result score @s ID run scoreboard players add #new ID 1
 ```
 
-**And we're done, every player has a unique ID**. Now we can just copy the ID score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity#method-2-store-the-score-in-a-fake-player-first) to find the entity with the same score (aka the linked entity).
+**And we're done, every player has a unique ID**. Now we can just copy the ID score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity) to find the entity with the same score (aka the linked entity).
+
+```mcfunction
+scoreboard players operation @n[type=!player] ID = @p ID
+```
 
 ***
 
-## Java and Bedrock
 
 | 📝 Note |
 |---------|
@@ -61,7 +60,7 @@ First we need to set up a dummy scoreboard objective
 scoreboard objectives add id dummy
 ```
 
-Next, to make sure that every player gets a unique id, we need a system that assigns every player a unique score. This can be achieved by simply counting up with every subsequent player that needs a score. For this, we'll set a [fake player](/wiki/questions/fakeplayer) score of this objective to 1 to start with.
+Next, to make sure that every player gets a unique ID, we need a system that assigns every player a unique score. This can be achieved by simply counting up with every subsequent player that needs a score. For this, we'll set a [fake player](/wiki/questions/fakeplayer) score of this objective to 1 to start with.
 
 ```mcfunction
 scoreboard players set $total id 1
@@ -102,4 +101,4 @@ execute as @a[tag=addId] run scoreboard players add $total id 1
 tag @a remove addId
 ```
 
-**And we're done, every player has a unique ID**. Now we can just copy the id score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity) to find the entity with the same score (aka the linked entity).
+**And we're done, every player has a unique ID**. Now we can just copy the ID score to whatever entity we want to link up using `scoreboard players operation`, and use [this method](/wiki/questions/findsamescoreentity) to find the entity with the same score (aka the linked entity).

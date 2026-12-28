@@ -1,7 +1,5 @@
 # What is command context?
 
-  - [Defaults](#defaults)
-  - [Context in Functions](#context-in-functions)
 
 All commands exist in a __context__.  
 
@@ -12,9 +10,13 @@ This context is first set when the command is run and consists of multiple parts
 - the execution rotation  
 - (the anchor)  
 
-All of which can be modified individually with the 1.13+ Java as well as 1.19.1+ Bedrock execute command.
+All of which can be modified individually with the 1.13+ Java `/execute` command.
 
-See [the Minecraft wiki on the execute command](https://minecraft.wiki/wiki/Commands/execute) for which subcommands modify which context.
+See [the Minecraft wiki on the `execute` command](https://minecraft.wiki/wiki/Commands/execute) for which subcommands modify which context. The most used are:
+- `at`: changes the execution position to be the one of an entity.
+- `as`: changes the executing entity, this is useful to run a function afterward so we don't need to retarget the same entity.
+- `in`: changes dimension.
+- `positioned`: changes the execution position, allows global, relative (`~ ~ ~`) or directional (`^ ^ ^`) coordinates.
 
 ## Defaults
 
@@ -26,7 +28,6 @@ When a command is run, it will get some default values depending on how it is ru
    - A scheduled command does not keep context
    - Tick and load functions run at world spawn
 - A command run from the server console is executed at world spawn.
-- A command run from an [**NPC**](/wiki/questions/npc) <sup>\[Bedrock Edition Only\] </sup> is run `as` and `at` the `NPC`
 
 ## Context in Functions
 

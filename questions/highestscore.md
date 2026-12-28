@@ -14,7 +14,7 @@ First, you set up a [fake player](/wiki/questions/fakeplayer) with the smallest 
 scoreboard players set #max score -2147483648
 ```
 
-then you execute as all the entities you want to compare, running the scoreboard operation as all of them. Here we'll use all players in the example.
+Then you execute as all the entities you want to compare, running the scoreboard operation as all of them. Here we'll use all players in the example.
 
 ```mcfunction
 execute as @a run scoreboard players operation #max score > @s score
@@ -28,10 +28,10 @@ execute as @a if score @s score = #max score run I have the highest score!
 
 ## Lowest score
 
-This can be used to detect the player with the lowest score, just instead of `>` use `<` and instead of `-2147483648` use positive `2147483648`, E.G:
+This can be used to detect the player with the lowest score, just instead of `>` use `<` and instead of `-2147483648` use positive `2147483647`:
 
 ```mcfunction
-scoreboard players set #min score 2147483648
+scoreboard players set #min score 2147483647
 execute as @a run scoreboard players operation #min score < @s score
 execute as @a if score @s score = #min score run I have the lowest score!
 ```
